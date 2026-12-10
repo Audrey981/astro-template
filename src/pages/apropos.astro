@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FilAriane from '../components/FilAriane.astro';
+import Hero from '../components/Hero.astro';
+import BlocTexte from '../components/BlocTexte.astro';
+import Action from '../components/Action.astro';
+import { siteConfig } from '../config/site.ts';
+import { withBase, absoluteUrl } from '../utils/url.ts';
+import imagePortrait from '../images/portrait.webp';
+
+const racine = absoluteUrl(siteConfig.url);
+const schema = [
+  {
+    "@type": "AboutPage",
+    "@id": `${racine}/apropos#webpage`,
+    "url": `${racine}/apropos`,
+    "name": `À propos de ${siteConfig.name}`,
+    "isPartOf": { "@id": `${racine}/#website` },
+    "about": { "@id": `${racine}/#business` },
+    "inLanguage": siteConfig.langue
+  },
+  {
+    "@type": "BreadcrumbList",
+    "@id": `${racine}/apropos#breadcrumb`,
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": racine },
+      { "@type": "ListItem", "position": 2, "name": "À propos", "item": `${racine}/apropos` }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={`À propos de ${siteConfig.name}`}
+  description={`Découvrez ${siteConfig.name} : histoire, équipe et savoir-faire.`}
+  canonical="/apropos"
+  schema={schema}
+>
+  <FilAriane items={[
+    { label: "Accueil", href: withBase('') },
+    { label: "À propos" }
+  ]} />
+
+  <Hero
+    titre="À propos"
+    image={imagePortrait}
+    imageAlt="Image d'exemple"
+    lienLabel="Nous contacter"
+    lienHref={withBase('contact')}
+  >
+    <h2>Notre histoire</h2>
+    <p>Date de création, parcours, origine de l'entreprise. Quelques phrases suffisent.</p>
+    <h2>Notre façon de travailler</h2>
+    <p>Méthode, valeurs, engagements, certifications éventuelles.</p>
+  </Hero>
+
+  <BlocTexte
+    titre="Un bloc de texte libre"
+    boutonTexte="Retour à l'accueil"
+    boutonLien={withBase('')}
+  >
+    <p>Texte complémentaire : équipe, matériel, zone d'intervention, partenaires.</p>
+    <ul>
+      <li>Élément de liste</li>
+      <li>Autre élément de liste</li>
+    </ul>
+  </BlocTexte>
+
+  <Action />
+</BaseLayout>

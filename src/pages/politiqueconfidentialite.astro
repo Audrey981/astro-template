@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site.ts';
+
+const l = siteConfig.legal;
+const h = siteConfig.hebergeur;
+---
+
+<BaseLayout
+  title="Politique de confidentialité"
+  description={`Politique de confidentialité du site ${siteConfig.name}`}
+  canonical="/politiqueconfidentialite"
+>
+  <section class="mentions">
+    <div class="container">
+      <h1>Politique de confidentialité</h1>
+
+      <div class="bloc" data-aos="fade-up">
+        <h2>Responsable</h2>
+        <p>Cette page décrit la manière dont le site {siteConfig.name} traite les données personnelles.<br />
+        Responsable : {l.raisonSociale}, {l.adresseSiege}<br />
+        {siteConfig.email && <>E-mail : <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></>}</p>
+      </div>
+
+      <div class="bloc" data-aos="fade-up">
+        <h2>Données collectées</h2>
+        <p>Ce site ne comporte ni formulaire, ni espace client : il ne collecte aucune donnée personnelle.
+        Si vous nous écrivez par e-mail ou nous appelez, vos coordonnées servent uniquement à vous répondre et ne sont pas transmises à des tiers.</p>
+      </div>
+
+      <div class="bloc" data-aos="fade-up">
+        <h2>Cookies, traceurs et ressources externes</h2>
+        <p>Ce site ne dépose aucun cookie et n'utilise aucun traceur ni outil de mesure d'audience.
+        Toutes ses ressources (textes, images, polices, scripts) sont servies depuis le site lui-même : aucune n'est chargée depuis un site tiers.</p>
+      </div>
+
+      <div class="bloc" data-aos="fade-up">
+        <h2>Hébergement</h2>
+        <p>Comme tout hébergeur, {h.nom} peut enregistrer techniquement l'adresse IP des visiteurs dans ses journaux de connexion, pour assurer la sécurité et le bon fonctionnement du service.</p>
+      </div>
+
+      <div class="bloc" data-aos="fade-up">
+        <h2>Liens externes</h2>
+        <p>Le site peut contenir des liens vers des sites tiers, qui ont leurs propres politiques de confidentialité.</p>
+      </div>
+
+      <div class="bloc" data-aos="fade-up">
+        <h2>Vos droits</h2>
+        <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données.
+        {siteConfig.email && <>Pour l'exercer : <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>. </>}
+        En cas de difficulté, vous pouvez contacter la <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">CNIL</a>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .mentions {
+    background-color: var(--color-blanc-lin);
+    color: var(--color-gris-fonce);
+    width: 100%;
+    padding-block: clamp(2rem, 6vw, 4rem);
+  }
+
+  .container {
+    max-width: 800px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 5%, 3rem);
+  }
+
+  h1 {
+    margin-bottom: 2.5rem;
+  }
+
+  .bloc {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid oklch(0 0 0 / 0.10);
+  }
+
+  .bloc:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .bloc h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .bloc p {
+    line-height: 1.7;
+  }
+
+  a {
+    color: var(--color-gris-fonce);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    opacity: 0.7;
+  }
+</style>

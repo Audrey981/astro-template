@@ -1,0 +1,288 @@
+---
+// COMPOSANT CONSERVÉ POUR MÉMOIRE — utilisé sur aucune page du modèle.
+// L'ancien envoi via Web3Forms (service tiers + clé d'accès) a été retiré.
+// Pour l'utiliser, il faut un traitement côté serveur sur le même domaine
+// (ex. script PHP chez OVH ou Amen) et passer son adresse dans `action`.
+// Le formulaire est alors envoyé normalement (sans JavaScript ni service tiers).
+interface Props {
+  action: string;
+  titre?: string;
+  sujet?: string;
+  placeholderMessage?: string;
+  backgroundImage?: string;
+}
+
+const {
+  action,
+  titre = "Formulaire de contact",
+  sujet = "Nouveau message depuis le site",
+  placeholderMessage = "Bonjour ! Décrivez ici votre demande...",
+  backgroundImage
+} = Astro.props;
+---
+
+<section class="section-formulaire" style={backgroundImage ? `--form-bg-image: url('${backgroundImage}')` : undefined}>
+  <div class="formulaire-inner">
+    <h2>{titre}</h2>
+
+    <form action={action} method="POST" data-aos="fade-up" id="formulaire-contact">
+      <input type="hidden" name="subject" value={sujet} />
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="honeypot" />
+
+      <ul>
+        <li class="ligne-double">
+          <div class="champ">
+            <label for="name">Nom&nbsp;:</label>
+            <input type="text" id="name" name="name" required placeholder="Martin" autocomplete="family-name" />
+          </div>
+          <div class="champ">
+            <label for="prenom">Prénom&nbsp;:</label>
+            <input type="text" id="prenom" name="prenom" required placeholder="Julie" autocomplete="given-name" />
+          </div>
+        </li>
+
+        <li class="ligne-double">
+          <div class="champ">
+            <label for="mail">E-mail&nbsp;:</label>
+            <input type="email" id="mail" name="email" required placeholder="exemple@email.com" autocomplete="email" />
+          </div>
+          <div class="champ">
+            <label for="tel">Téléphone&nbsp;:</label>
+            <input type="tel" id="tel" name="telephone" placeholder="06 12 43 66 31" autocomplete="tel" />
+          </div>
+        </li>
+
+        <li>
+          <label for="msg">Message&nbsp;:</label>
+          <textarea id="msg" name="message" required placeholder={placeholderMessage}></textarea>
+        </li>
+
+        <li class="consentement">
+          <input type="checkbox" id="consent" name="consent" required />
+          <label for="consent">En cochant cette case, j'accepte d'être recontacté(e).</label>
+        </li>
+      </ul>
+
+      <button type="submit" class="bouton-fonce">Envoyer le message</button>
+
+      <p class="form-success" id="form-success" aria-live="polite">
+        ✅ Message envoyé ! Nous vous répondrons dans les plus brefs délais.
+      </p>
+
+      <p class="form-error" id="form-error" aria-live="polite">
+        ❌ Une erreur est survenue. Merci de réessayer ou de nous contacter directement par téléphone.
+      </p>
+    </form>
+  </div>
+</section>
+
+<style>
+
+  .section-formulaire h2 {
+  text-align: center;
+  margin: 0 0 1.5rem 0;
+  padding-top: 0;
+  color: var(--color-text);
+}
+  
+ .section-formulaire {
+  position: relative;
+  padding: clamp(3rem, 6vw, 5rem) 10%;
+  background-image: var(--form-bg-image);
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  isolation: isolate;
+}
+
+  .section-formulaire::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.38),
+      rgba(255, 255, 255, 0.24)
+    );
+    z-index: 0;
+  }
+
+  .formulaire-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .section-formulaire h2 {
+    margin: 0 0 1.5rem 0;
+    padding-top: 0;
+    color: var(--color-text);
+  }
+
+  .honeypot {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+  form {
+    margin: 0 auto;
+    max-width: 600px;
+    width: 100%;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.60);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: var(--color-text);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  form li + li {
+    margin-top: 1rem;
+  }
+
+  .ligne-double {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .champ {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .champ label {
+    margin-bottom: 0.35rem;
+    text-align: left;
+    width: auto;
+    color: var(--color-text);
+  }
+
+  .champ input {
+    width: 100%;
+  }
+
+  li:not(.ligne-double):not(.consentement) label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--color-text);
+  }
+
+  input,
+  textarea {
+    font: inherit;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    border-radius: 10px;
+    padding: 0.65rem 0.8rem;
+    background: rgba(255, 255, 255, 0.82);
+    color: var(--color-text);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgba(0, 0, 0, 0.55);
+  }
+
+  input:focus,
+  textarea:focus {
+    border-color: var(--color-text-titre);
+    box-shadow: 0 0 0 3px rgba(90, 158, 167, 0.16);
+    outline: none;
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  textarea {
+    vertical-align: top;
+    min-height: 8rem;
+    resize: vertical;
+  }
+
+  .consentement {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .consentement input[type="checkbox"] {
+    width: auto;
+    margin-top: 0.25rem;
+    accent-color: var(--color-button);
+  }
+
+  .consentement label {
+    text-align: left;
+  }
+
+  button.bouton-fonce {
+    display: block;
+    margin: 1.5rem auto 0;
+  }
+
+  input[type="text"]:invalid:not(:placeholder-shown),
+  input[type="email"]:invalid:not(:placeholder-shown),
+  textarea:invalid:not(:placeholder-shown) {
+    border-color: #e53935;
+  }
+
+  .form-success,
+  .form-error {
+    display: none;
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  .form-success {
+    background-color: #dcefdc;
+    color: #1f5c2c;
+  }
+
+  .form-error {
+    background-color: #f6dada;
+    color: #7a1f2d;
+  }
+
+  @media (max-width: 480px) {
+    .section-formulaire {
+      padding: 2.5rem 1rem;
+    }
+
+    form {
+      padding: 1rem;
+      width: 100%;
+    }
+
+    .ligne-double {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .ligne-double + .ligne-double {
+      margin-top: 0;
+    }
+  }
+
+  @media (max-width: 900px) {
+  .section-formulaire {
+    padding: 2.5rem 5%;
+    background-attachment: scroll;
+  }
+}
+
+</style>

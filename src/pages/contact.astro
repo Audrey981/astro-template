@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FilAriane from '../components/FilAriane.astro';
+import Hero from '../components/Hero.astro';
+import Zone from '../components/Zone.astro';
+import Action from '../components/Action.astro';
+import { siteConfig } from '../config/site.ts';
+import { withBase, absoluteUrl } from '../utils/url.ts';
+import imageContact from '../images/contact.webp';
+import carteZone from '../images/zone.webp';
+
+const racine = absoluteUrl(siteConfig.url);
+const schema = [
+  {
+    "@type": "ContactPage",
+    "@id": `${racine}/contact#webpage`,
+    "url": `${racine}/contact`,
+    "name": "Contact",
+    "isPartOf": { "@id": `${racine}/#website` },
+    "mainEntity": { "@id": `${racine}/#business` },
+    "inLanguage": siteConfig.langue
+  },
+  {
+    "@type": "BreadcrumbList",
+    "@id": `${racine}/contact#breadcrumb`,
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Accueil", "item": racine },
+      { "@type": "ListItem", "position": 2, "name": "Contact", "item": `${racine}/contact` }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={`Contacter ${siteConfig.name}`}
+  description={`Contactez ${siteConfig.name} par téléphone ou par e-mail.`}
+  canonical="/contact"
+  schema={schema}
+>
+  <FilAriane items={[
+    { label: "Accueil", href: withBase('') },
+    { label: "Contact" }
+  ]} />
+
+  <Hero
+    titre="Infos pratiques et contact"
+    image={imageContact}
+    imageAlt="Image d'exemple"
+    lienLabel="Retour à l'accueil"
+    lienHref={withBase('')}
+  >
+    <h2>Une question, un projet ?</h2>
+    <p>Phrase d'accueil : horaires de disponibilité, délai de réponse habituel.</p>
+    <div class="coordonnees">
+      {siteConfig.telephone && (
+        <a href={`tel:${siteConfig.telephone}`}>📞 {siteConfig.telephoneAffiche}</a>
+      )}
+      {siteConfig.email && (
+        <a href={`mailto:${siteConfig.email}`}>📧 {siteConfig.email}</a>
+      )}
+      {siteConfig.instagram && (
+        <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer">
+          <img src={withBase('icons/instagram.svg')} alt="" width="22" height="22" />
+          Instagram
+        </a>
+      )}
+      {siteConfig.facebook && (
+        <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer">
+          <img src={withBase('icons/facebook.svg')} alt="" width="22" height="22" />
+          Facebook
+        </a>
+      )}
+    </div>
+  </Hero>
+
+  <Zone
+    titre="Zone d'intervention"
+    image={carteZone}
+    imageAlt="Carte de la zone d'intervention"
+    carteUrl={siteConfig.carteUrl || undefined}
+  />
+
+  <Action
+    titre="Envie d'en savoir plus sur l'entreprise ?"
+    lienLabel="Découvrir l'entreprise"
+    lienHref={withBase('apropos')}
+  />
+</BaseLayout>

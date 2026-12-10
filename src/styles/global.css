@@ -1,0 +1,300 @@
+:root {
+  --color-bg1: #ffffff;
+  --color-bg2: #d8edf6;
+  --color-text: #111111;
+  --color-text-titre: #4f7894;
+  --color-text-inverse: #ffffff;
+  --color-button: #b5921b;
+
+  /* Satoshi : ITF Free Font License (fontshare.com) — Great Vibes : SIL OFL 1.1 */
+  --font-body: 'Satoshi', system-ui, sans-serif;
+  --font-display: 'Great Vibes', cursive;
+
+  /* Alias utilisés par certains composants */
+  --color-blanc-lin: var(--color-bg1);
+  --color-gris-fonce: var(--color-text);
+  --bg-marble: var(--color-bg2);
+
+  
+  --text-sm: clamp(1rem, 0.15vw + 0.98rem, 1.0625rem);      /* 16px → 17px */
+  --text-base: clamp(1.25rem, 0.2vw + 1.2rem, 1.375rem);    /* 20px → 22px */
+  --text-lg: clamp(1.375rem, 0.5vw + 1.28rem, 1.625rem);    /* 22px → 26px */
+  --text-xl: clamp(1.75rem, 1.4vw + 1.45rem, 2.6rem);       /* 28px → 41.6px */
+  --text-2xl: clamp(2.8rem, 3vw + 2rem, 4.5rem);            /* 44.8px → 72px */
+
+
+  --line-body: 1.65;
+  --line-heading: 1.15;
+
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --shadow-soft: 0 4px 10px oklch(0 0 0 / 0.15);
+
+  --cursor-dot-size: 14px;
+  --cursor-dot-color: var(--color-text-titre);
+  --cursor-dot-color-hover: color-mix(in oklch, var(--color-text-titre) 82%, white);
+  --cursor-dot-shadow: 0 0 0 1px color-mix(in oklch, var(--color-text-titre) 18%, transparent);
+}
+
+/* Polices servies par le site lui-même (aucun appel à un service tiers).
+   Great Vibes est importée depuis le paquet @fontsource dans BaseLayout. */
+@font-face {
+  font-family: 'Satoshi';
+  src: url('../fonts/Satoshi.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Kenzo (Frank Hemmekam, usage personnel et commercial gratuit) : disponible, non utilisée.
+   Pour l'utiliser : font-family: 'Kenzo'; */
+@font-face {
+  font-family: 'Kenzo';
+  src: url('../fonts/Kenzo.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--line-body);
+  color: var(--color-text);
+  background: var(--color-bg1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  line-height: var(--line-heading);
+  text-wrap: balance;
+}
+
+h1 {
+  font-family: var(--font-display);
+  color: var(--color-text-titre);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.45em;
+  font-size: var(--text-2xl);
+}
+
+h2 {
+  font-size: var(--text-xl);
+  font-weight: 500;
+  margin-bottom: 0.6em;
+}
+
+h3 {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  margin-bottom: 0.5em;
+}
+
+p,
+li {
+  margin-top: 0;
+  font-size: var(--text-base);
+  line-height: var(--line-body);
+  text-align: left;
+  hyphens: auto;
+}
+
+strong {
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+button,
+.bouton-fonce {
+  font: inherit;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-text-titre);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1300px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 5%, 3rem);
+}
+
+.links {
+  display: flex;
+  gap: 20px;
+}
+
+.links a {
+  font-size: inherit;
+}
+
+.main-text h1 {
+  max-width: 13ch;
+}
+
+.bouton-fonce {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.75rem 1rem;
+  margin: 20px;
+  border: 2px solid var(--color-bg1);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-button);
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+.bouton-fonce:hover,
+.bouton-fonce:focus-visible {
+  background-color: color-mix(in oklch, var(--color-button) 80%, black);
+  border-color: var(--color-bg1);
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
+}
+
+.bouton-fonce:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .main-text h1 {
+    max-width: 100%;
+  }
+
+  .bouton-fonce {
+    width: fit-content;
+    margin: 20px auto;
+  }
+
+  .text-hero {
+    padding-inline: 1rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--cursor-dot-size);
+    height: var(--cursor-dot-size);
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    background: var(--cursor-dot-color);
+    border-radius: 63% 37% 54% 46% / 46% 61% 39% 54%;
+    transform: translate(-50%, -50%);
+    transition:
+      opacity 0.2s ease,
+      transform 0.12s ease,
+      background-color 0.2s ease;
+    box-shadow: var(--cursor-dot-shadow);
+  }
+
+  .cursor-dot.is-visible {
+    opacity: 1;
+  }
+
+  .cursor-dot.is-hover {
+    transform: translate(-50%, -50%) scale(1.35);
+    background: var(--cursor-dot-color-hover);
+  }
+
+  .cursor-dot.is-pressed {
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cursor-dot {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

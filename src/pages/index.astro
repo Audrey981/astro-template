@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import HeroLeft from '../components/HeroLeft.astro';
+import ImageBg from '../components/ImageBg.astro';
+import Avis from '../components/Avis.astro';
+import Galerie from '../components/Galerie.astro';
+import QuestionsFrequentes from '../components/QuestionsFrequentes.astro';
+import Action from '../components/Action.astro';
+import { siteConfig } from '../config/site.ts';
+import { withBase, absoluteUrl } from '../utils/url.ts';
+
+import imageHero from '../images/hero.webp';
+import imageSection1 from '../images/section-1.webp';
+import imageSection2 from '../images/section-2.webp';
+import imageFond from '../images/fond.webp';
+
+// Galerie : toutes les images src/images/galerie-*.webp, dans l'ordre des noms
+const fichiersGalerie = import.meta.glob<{ default: ImageMetadata }>('../images/galerie-*.webp', { eager: true });
+const realisations = Object.keys(fichiersGalerie).sort().map((cle, i) => {
+  const img = fichiersGalerie[cle].default;
+  return {
+    image: img.src,
+    imageAlt: `Réalisation d'exemple n° ${i + 1}`,
+    imageWidth: img.width,
+    imageHeight: img.height
+  };
+});
+
+const faq = [
+  {
+    question: "Première question fréquente ?",
+    reponse: "Réponse claire et courte, rédigée avec les mots que les clients utilisent réellement. Elle alimente aussi les données structurées FAQ."
+  },
+  {
+    question: "Quelle est votre zone d'intervention ?",
+    reponse: "Indiquer ici les communes ou le rayon d'intervention, et les éventuels déplacements au-delà."
+  },
+  {
+    question: "Comment obtenir un devis ?",
+    reponse: "Expliquer la démarche : appel, e-mail, visite sur place, délai de réponse."
+  }
+];
+
+const faqSchema = {
+  "@type": "FAQPage",
+  "@id": `${absoluteUrl(siteConfig.url)}/#faq`,
+  "mainEntity": faq.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": { "@type": "Answer", "text": item.reponse }
+  }))
+};
+---
+
+<BaseLayout
+  title={`${siteConfig.name} | ${siteConfig.tagline}`}
+  description={siteConfig.description}
+  canonical="/"
+  schema={faqSchema}
+>
+  <Hero
+    titre="Titre principal de la page d'accueil"
+    image={imageHero}
+    imageAlt="Image d'exemple"
+    lienLabel="Nous contacter"
+    lienHref={withBase('contact')}
+  >
+    <h2>Sous-titre : l'activité et la zone géographique</h2>
+    <p>
+      Paragraphe d'introduction : qui est l'entreprise, ce qu'elle propose et pour qui.
+      Mettre en <strong>gras</strong> les deux ou trois expressions importantes.
+    </p>
+  </Hero>
+
+  <ImageBg
+    titre="Une section sur image de fond"
+    lienLabel="En savoir plus"
+    lienHref={withBase('apropos')}
+    image={imageFond}
+  >
+    <p>
+      Texte court mis en valeur sur une image pleine largeur.<br />
+      Idéal pour un engagement, une valeur ou un chiffre clé.
+    </p>
+  </ImageBg>
+
+  <HeroLeft
+    titre="Nos savoir-faire"
+    lienLabel="Découvrir l'entreprise"
+    lienHref={withBase('apropos')}
+    image={imageSection1}
+    imageAlt="Image d'exemple"
+  >
+    <p>Présentation d'un domaine d'activité, avec une liste des points forts :</p>
+    <ul>
+      <li>Premier point fort de l'entreprise</li>
+      <li>Deuxième point fort, avec un <strong>mot-clé</strong></li>
+      <li>Troisième point fort</li>
+    </ul>
+  </HeroLeft>
+
+  <ImageBg
+    titre="Une deuxième section sur image"
+    lienLabel="Nous contacter"
+    lienHref={withBase('contact')}
+    image={imageFond}
+  >
+    <p>Autre message court : type de chantiers, clientèle, garanties…</p>
+  </ImageBg>
+
+  <HeroLeft
+    titre="Un autre domaine d'activité"
+    lienLabel="Demander un devis"
+    lienHref={withBase('contact')}
+    image={imageSection2}
+    imageAlt="Image d'exemple"
+  >
+    <p>Description du service, des étapes et de ce que le client peut attendre.</p>
+  </HeroLeft>
+
+  <Galerie
+    titre="Réalisations"
+    intro="Quelques exemples de réalisations (images d'exemple à remplacer)."
+    creations={realisations}
+  />
+
+  <Avis
+    titre="Témoignages"
+    avis={[
+      { texte: "Exemple de témoignage client. Remplacer par de vrais avis, avec l'accord de leurs auteurs.", auteur: "Prénom" },
+      { texte: "Deuxième témoignage d'exemple, plus court.", auteur: "Prénom" }
+    ]}
+  />
+
+  <QuestionsFrequentes questions={faq} />
+
+  <Action
+    titre="Un projet ? Parlons-en."
+    texte="Phrase d'appel à l'action : délai de réponse, déplacement, devis gratuit…"
+    lienLabel="Nous contacter"
+    lienHref={withBase('contact')}
+  />
+</BaseLayout>

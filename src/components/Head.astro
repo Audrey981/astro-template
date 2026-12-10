@@ -1,0 +1,126 @@
+---
+import { siteConfig } from '../config/site.ts';
+import { withBase, absoluteUrl } from '../utils/url.ts';
+
+const {
+  title = siteConfig.name,
+  description = siteConfig.description,
+  ogTitle = title,
+  ogDescription = description,
+  ogImage = siteConfig.defaultOgImage,
+  canonical = '/',
+  schema = [],
+  noindex = false
+} = Astro.props;
+
+// PUBLIC_NOINDEX=true (préproduction) : aucune page n'est indexée.
+const sansIndexation = noindex || import.meta.env.PUBLIC_NOINDEX === 'true';
+
+const canonicalAbsolute = absoluteUrl(siteConfig.url, canonical);
+const ogImageAbsolute = absoluteUrl(siteConfig.url, ogImage);
+const pageSchemas = Array.isArray(schema) ? schema : schema ? [schema] : [];
+
+const websiteId = `${absoluteUrl(siteConfig.url)}/#website`;
+const businessId = `${absoluteUrl(siteConfig.url)}/#business`;
+const sameAs = [siteConfig.facebook, siteConfig.instagram].filter(Boolean);
+const a = siteConfig.adresse;
+
+const business: Record<string, unknown> = {
+  "@type": "LocalBusiness",
+  "@id": businessId,
+  "name": siteConfig.name,
+  "image": ogImageAbsolute,
+  "url": absoluteUrl(siteConfig.url),
+  "description": siteConfig.description,
+  ...(siteConfig.telephone ? { "telephone": siteConfig.telephone } : {}),
+  ...(siteConfig.email ? { "email": siteConfig.email } : {}),
+  ...(sameAs.length ? { "sameAs": sameAs } : {}),
+  "address": {
+    "@type": "PostalAddress",
+    ...(a.rue ? { "streetAddress": a.rue } : {}),
+    "addressLocality": a.ville,
+    "postalCode": a.codePostal,
+    "addressCountry": a.pays
+  },
+  ...(siteConfig.geo ? {
+    "geo": { "@type": "GeoCoordinates", ...siteConfig.geo }
+  } : {}),
+  ...(siteConfig.horaires ? {
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": siteConfig.horaires.jours,
+      "opens": siteConfig.horaires.ouverture,
+      "closes": siteConfig.horaires.fermeture
+    }]
+  } : {})
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      "url": absoluteUrl(siteConfig.url),
+      "name": siteConfig.name,
+      "description": siteConfig.description,
+      "inLanguage": siteConfig.langue
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${canonicalAbsolute}#webpage`,
+      "url": canonicalAbsolute,
+      "name": title,
+      "description": description,
+      "isPartOf": { "@id": websiteId },
+      "about": { "@id": businessId },
+      "inLanguage": siteConfig.langue
+    },
+    business,
+    ...pageSchemas
+  ]
+};
+
+// Politique de sécurité du contenu : tout vient du site lui-même.
+const csp = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'"
+].join('; ');
+---
+
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content={csp} />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalAbsolute} />
+<meta
+  name="robots"
+  content={sansIndexation ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large'}
+/>
+
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={ogDescription} />
+<meta property="og:image" content={ogImageAbsolute} />
+<meta property="og:url" content={canonicalAbsolute} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:site_name" content={siteConfig.name} />
+
+<link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+<link rel="icon" type="image/png" sizes="96x96" href={withBase('favicon-96x96.png')} />
+<link rel="icon" href={withBase('favicon.ico')} sizes="48x48" />
+<link rel="apple-touch-icon" sizes="180x180" href={withBase('apple-touch-icon.png')} />
+<link rel="manifest" href={withBase('site.webmanifest')} />
+<meta name="theme-color" content={siteConfig.themeColor} />
+
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

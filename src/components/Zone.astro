@@ -1,0 +1,72 @@
+---
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  titre?: string;
+  image: ImageMetadata;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  carteUrl?: string;
+}
+
+const {
+  titre = "Ma zone d'intervention",
+  image,
+  imageAlt = "Zone d'intervention",
+  imageWidth = 823,
+  imageHeight = 492,
+  carteUrl
+} = Astro.props;
+---
+
+<section class="zone">
+  <h2>{titre}</h2>
+
+  {carteUrl ? (
+    <a href={carteUrl} target="_blank" rel="noopener noreferrer" data-aos="fade-up">
+      <img src={image.src} alt={imageAlt} width={imageWidth} height={imageHeight} loading="lazy" />
+    </a>
+  ) : (
+    <div class="zone-carte" data-aos="fade-up">
+      <img src={image.src} alt={imageAlt} width={imageWidth} height={imageHeight} loading="lazy" />
+    </div>
+  )}
+</section>
+
+<style>
+  .zone {
+    text-align: center;
+    background: var(--bg-marble);
+    padding: 2rem 10%;
+  }
+
+  .zone > h2 {
+    color: var(--color-text);
+    margin-bottom: 1.5rem;
+  }
+
+  .zone a,
+  .zone-carte {
+    display: inline-block;
+  }
+
+  .zone img {
+    display: block;
+    width: 100%;
+    max-width: 1100px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 10px;
+  }
+
+  @media screen and (max-width: 900px) {
+    .zone {
+      padding: 2rem 5%;
+    }
+
+    .zone img {
+      max-width: 100%;
+    }
+  }
+</style>

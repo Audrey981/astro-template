@@ -1,0 +1,53 @@
+<button id="back-to-top" aria-label="Retour en haut">↑</button>    
+
+<style>
+
+/* bouton pour remonter */
+#back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--color-button);
+  color: var(--color-text);
+  box-shadow: var(--shadow-soft);
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 100;
+}
+
+#back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#back-to-top:hover,
+#back-to-top:focus-visible {
+  background-color: color-mix(in oklch, var(--color-button) 80%, black);
+}
+
+</style>
+
+<script>
+    const backToTop = document.getElementById("back-to-top");
+if (backToTop) {
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > window.innerHeight / 2) {
+      backToTop.classList.add("visible");
+    } else {
+      backToTop.classList.remove("visible");
+    }
+  });
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+</script>

@@ -1,0 +1,23 @@
+{
+  "name": "site-vitrine-template",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "build:github": "ASTRO_TELEMETRY_DISABLED=1 PUBLIC_NOINDEX=true astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "check-externes": "node scripts/check-externes.mjs",
+    "astro": "ASTRO_TELEMETRY_DISABLED=1 astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/great-vibes": "^5.2.8",
+    "aos": "^2.3.4",
+    "astro": "^7.4.14"
+  }
+}

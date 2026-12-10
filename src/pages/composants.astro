@@ -1,0 +1,116 @@
+---
+// Vitrine des composants disponibles qui ne sont pas utilisés sur les autres pages.
+// Page non indexée et absente du plan du site. À supprimer (ou garder) selon le projet.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero2 from '../components/Hero2.astro';
+import H1etTexte from '../components/H1etTexte.astro';
+import BlocTexteImage from '../components/BlocTexteImage.astro';
+import Etapes from '../components/Etapes.astro';
+import Servicescards from '../components/Servicescards.astro';
+import TexteListe from '../components/TexteListe.astro';
+import MembresEquipe from '../components/MembresEquipe.astro';
+import Presse from '../components/Presse.astro';
+import Slider from '../components/Slider.astro';
+import Nav from '../components/Nav.astro';
+import Logo from '../components/Logo.astro';
+
+import fond from '../images/fond.webp';
+import section1 from '../images/section-1.webp';
+import g1 from '../images/galerie-01.webp';
+import g2 from '../images/galerie-02.webp';
+import g3 from '../images/galerie-03.webp';
+import g4 from '../images/galerie-04.webp';
+import g5 from '../images/galerie-05.webp';
+
+const cartes = [g2, g3, g5].map((img, i) => ({
+  image: img,
+  imageAlt: "",
+  imageWidth: img.width,
+  imageHeight: img.height,
+  titre: `Service ${i + 1}`,
+  texte: "Courte description du service."
+}));
+---
+
+<BaseLayout
+  title="Composants disponibles"
+  description="Démonstration des composants du modèle."
+  canonical="/composants"
+  noindex
+>
+  <H1etTexte
+    titre="Composants disponibles"
+    texte="<p>Cette page présente les composants qui ne figurent pas sur les autres pages du modèle. Le nom du composant est indiqué au-dessus de chacun. Le composant <code>Formulaire</code> existe aussi mais n'est pas affiché : voir le commentaire en tête du fichier.</p>"
+  />
+
+  <p class="nom">Nav + Logo</p>
+  <div class="demo-ligne"><Logo /><Nav /></div>
+
+  <p class="nom">Hero2</p>
+  <Hero2 titre="Bandeau plein écran" texte="<p>Texte d'introduction sur image de fond.</p>" image={fond} />
+
+  <p class="nom">BlocTexteImage</p>
+  <BlocTexteImage
+    titre="Texte et image"
+    texte="<p>Le texte peut contenir des liens internes : <a href='__BASE__contact'>contact</a>.</p>"
+    lienLabel="En savoir plus"
+    lienHref="#"
+    image={section1}
+    imageAlt=""
+  />
+
+  <p class="nom">Etapes</p>
+  <Etapes
+    titre="Comment ça se passe ?"
+    etapes={[
+      { titre: "Premier contact", texte: "Description de l'étape." },
+      { titre: "Devis", texte: "Description de l'étape." },
+      { titre: "Réalisation", texte: "Description de l'étape." }
+    ]}
+  />
+
+  <p class="nom">Servicescards</p>
+  <Servicescards cartes={cartes} />
+
+  <p class="nom">TexteListe</p>
+  <TexteListe titre="Tarifs" texte="Texte d'introduction :" liste={["Prestation A", "Prestation B", "Prestation C"]} texteSuite="Texte de conclusion." />
+
+  <p class="nom">MembresEquipe</p>
+  <MembresEquipe
+    membres={[
+      { nom: "Prénom Nom", role: "Fonction", image: g1.src },
+      { nom: "Prénom Nom", role: "Fonction", image: g3.src },
+      { nom: "Prénom Nom", role: "Fonction", image: g4.src }
+    ]}
+  />
+
+  <p class="nom">Presse</p>
+  <Presse
+    articles={[
+      { image: g2.src, imageAlt: "Article d'exemple", imageWidth: g2.width, imageHeight: g2.height, titre: "Titre de l'article", date: "1er janvier 2026" },
+      { image: g5.src, imageAlt: "Article d'exemple", imageWidth: g5.width, imageHeight: g5.height, titre: "Titre de l'article", date: "1er février 2026" }
+    ]}
+  />
+
+  <p class="nom">Slider</p>
+  <Slider
+    slides={[g1, g2, g3, g4, g5].map((img, i) => ({ src: img.src, alt: `Image d'exemple ${i + 1}`, caption: `Légende ${i + 1}`, width: img.width, height: img.height }))}
+  />
+</BaseLayout>
+
+<style>
+  .nom {
+    margin: 0;
+    padding: 0.4rem 10%;
+    background: var(--color-text);
+    color: var(--color-bg1);
+    font-family: ui-monospace, monospace;
+    font-size: var(--text-sm);
+  }
+  .demo-ligne {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem 10%;
+  }
+</style>

@@ -1,0 +1,146 @@
+---
+import { withBase } from '../utils/url.ts';
+interface Props {
+  titre: string;
+  lienLabel?: string;
+  lienHref?: string;
+  image: any;
+}
+
+const {
+  titre,
+  lienLabel = "Parlons de votre projet",
+lienHref = withBase('contact'),
+image
+} = Astro.props;
+---
+
+<div class="hero-service" style={`--bg: url(${image.src})`}>
+  <div class="hero-service-inner" data-aos="zoom-in">
+    <div class="hero-service-title">
+      <h2>{titre}</h2>
+    </div>
+
+    <div class="hero-service-content">
+      <div class="secondary-text">
+        <slot />
+      </div>
+      <a href={lienHref} class="bouton-fonce">{lienLabel}</a>
+    </div>
+  </div>
+</div>
+
+<style>
+
+.hero-service {
+  position: relative;
+  background-image: var(--bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  min-height: calc(100svh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10%;
+  box-sizing: border-box;
+}
+
+.hero-service::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.12);
+  z-index: 1;
+}
+
+
+.hero-service-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.hero-service-title,
+.hero-service-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-service-title h2 {
+  margin: 0;
+  color: var(--color-text);
+  text-align: left;
+}
+
+.hero-service-content {
+  position: relative;
+  z-index: 2;
+  padding: 1.25rem 1.5rem;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(2px);
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  color: var(--color-text);
+}
+
+.hero-service-content .secondary-text {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.hero-service-content .secondary-text p {
+  margin: 0;
+}
+
+.hero-service-content * {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+}
+
+
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+  .hero-service {
+    background-attachment: scroll;
+  }
+}
+@media (max-width: 768px) {
+  .hero-service {
+    padding: 1.5rem 5%;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .hero-service-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .hero-service-title,
+  .hero-service-content {
+    width: 100%;
+  }
+
+  .hero-service-title h2 {
+    text-align: left;
+  }
+
+  .hero-service-content {
+    align-items: flex-start;
+  }
+}
+</style>

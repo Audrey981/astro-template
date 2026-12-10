@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site.ts';
+import { withBase } from '../utils/url.ts';
+
+const l = siteConfig.legal;
+const h = siteConfig.hebergeur;
+---
+
+<BaseLayout
+  title="Mentions légales"
+  description={`Mentions légales du site ${siteConfig.name}`}
+  canonical="/mentionslegales"
+>
+  <section class="mentions">
+    <div class="container">
+      <h1>Mentions légales</h1>
+
+      <div class="bloc" data-aos="fade-up">
+        <h2>Éditeur du site</h2>
+        <p>{l.raisonSociale} ({l.formeJuridique})<br />
+        SIRET : {l.siret}<br />
+        {l.adresseSiege}<br />
+        {siteConfig.email && <>E-mail : <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a><br /></>}
+        {siteConfig.telephone && <>Téléphone : <a href={`tel:${siteConfig.telephone}`}>{siteConfig.telephoneAffiche}</a><br /></>}
+        Directeur ou directrice de la publication : {l.directeurPublication}</p>
+      </div>
+
+      {siteConfig.createur && (
+        <div class="bloc" data-aos="fade-up">
+          <h2>Réalisation du site</h2>
+          <p>Site réalisé par : {siteConfig.createur.nom}</p>
+        </div>
+      )}
+
+      <div class="bloc" data-aos="fade-up">
+        <h2>Hébergement</h2>
+        <p>{h.nom}<br />
+        {h.adresse}<br />
+        <a href={h.site} target="_blank" rel="noopener noreferrer">{h.site}</a></p>
+      </div>
+
+      <div class="bloc" data-aos="fade-up">
+        <h2>Propriété intellectuelle</h2>
+        <p>Sauf mention contraire, les textes présents sur ce site sont la propriété de l'éditeur.<br />
+          {l.identiteGraphique && <>Identité graphique : {l.identiteGraphique}.<br /></>}
+          {siteConfig.creditsPhotos && <>Photographies : {siteConfig.creditsPhotos.nom}, utilisées avec autorisation.<br /></>}
+          Polices : Satoshi (Indian Type Foundry), Great Vibes (SIL Open Font License).<br />
+          Toute reproduction, représentation ou utilisation sans autorisation préalable est interdite.</p>
+      </div>
+
+      <div class="bloc" data-aos="fade-up">
+        <h2>Données personnelles</h2>
+        <p>Pour toute information sur le traitement des données personnelles, consultez la <a href={withBase('politiqueconfidentialite')}>politique de confidentialité</a>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .mentions {
+    background-color: var(--color-blanc-lin);
+    color: var(--color-gris-fonce);
+    width: 100%;
+    padding-block: clamp(2rem, 6vw, 4rem);
+  }
+
+  .container {
+    max-width: 800px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 5%, 3rem);
+  }
+
+  h1 {
+    margin-bottom: 2.5rem;
+  }
+
+  .bloc {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid oklch(0 0 0 / 0.10);
+  }
+
+  .bloc:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .bloc h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .bloc p {
+    line-height: 1.7;
+  }
+
+  a {
+    color: var(--color-gris-fonce);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    opacity: 0.7;
+  }
+</style>

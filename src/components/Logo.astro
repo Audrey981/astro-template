@@ -1,0 +1,35 @@
+---
+import { siteConfig } from '../config/site.ts';
+
+interface Props {
+  lettre?: string;
+  class?: string;
+  width?: string | number;
+  height?: string | number;
+}
+
+const { class: className = "", width = 56, height = 56, lettre = siteConfig.name.charAt(0) } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 120 120"
+  width={width}
+  height={height}
+  class={className}
+  aria-hidden="true"
+>
+  <circle cx="60" cy="60" r="60" fill="var(--color-text-titre, #4f7894)" />
+  <text
+    x="50%"
+    y="54%"
+    text-anchor="middle"
+    dominant-baseline="middle"
+    fill="#ffffff"
+    font-family="'Satoshi', system-ui, sans-serif"
+    font-size="62"
+    font-weight="600"
+  >
+    {lettre}
+  </text>
+</svg>
