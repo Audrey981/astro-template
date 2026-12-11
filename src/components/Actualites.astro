@@ -74,7 +74,9 @@ const formatDate = (iso: string) =>
 
 .actualites-liste {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  /* Cartes de 360 px maximum, centrées : avec 1 ou 2 actualités, elles ne s'étirent pas */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 360px));
+  justify-content: center;
   gap: var(--space-8);
   margin-top: var(--space-8);
 }
