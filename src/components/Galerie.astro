@@ -1,6 +1,9 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
 interface Creation {
-  image: string;
+  image: ImageMetadata;
   imageAlt: string;
   imageWidth: number;
   imageHeight: number;
@@ -18,32 +21,36 @@ const {
   intro,
   creations = []
 } = Astro.props;
+
+// Nombre de colonnes sur grand écran : lignes complètes autant que possible,
+// la dernière ligne incomplète est centrée.
+const n = creations.length;
+const colonnes = n <= 4 ? Math.max(n, 1) : n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : 3;
 ---
 
 <section class="galerie-section">
   <div class="galerie-contenu">
-    <div class="galerie-header" data-aos="fade-up">
+    <div class="galerie-header" data-apparition>
       <h2>{titre}</h2>
       {intro && <p>{intro}</p>}
     </div>
 
-    <div class="galerie-masonry">
+    <div class="galerie-grille" style={`--colonnes-max: ${colonnes}`}>
       {creations.map((creation, index) => (
-        <figure class="galerie-item" data-aos="fade-up" data-aos-delay={index * 50}>
+        <figure class="galerie-item" data-apparition>
           <button
             class="galerie-button"
             type="button"
             data-index={index}
-            data-image={creation.image}
+            data-image={creation.image.src}
             data-alt={creation.imageAlt}
             aria-label={`Agrandir l’image : ${creation.imageAlt}`}
           >
-            <img
+            <Image
               src={creation.image}
               alt={creation.imageAlt}
-              width={creation.imageWidth}
-              height={creation.imageHeight}
-              loading="lazy"
+              widths={[400, 800]}
+              sizes="(max-width: 700px) 90vw, (max-width: 1000px) 45vw, 380px"
             />
           </button>
 
@@ -214,7 +221,7 @@ const {
 <style>
 
 .galerie-section {
-  padding: 2rem 10%;
+  padding: var(--espace-section) var(--marge-page);
   background-color: var(--color-bg1);
   color: var(--color-text);
   width: 100%;
@@ -240,19 +247,23 @@ const {
 .galerie-header p {
   margin: 0 auto;
   max-width: 60ch;
+  text-align: center;
   color: var(--color-text);
 }
 
-.galerie-masonry {
-  column-count: 3;
-  column-gap: 1.5rem;
+.galerie-grille {
+  --colonnes: var(--colonnes-max);
+  --ecart: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ecart);
 }
 
 .galerie-item {
-  break-inside: avoid;
-  margin: 0 0 1.5rem;
-  display: inline-block;
-  width: 100%;
+  flex: 0 0 calc((100% - (var(--colonnes) - 1) * var(--ecart)) / var(--colonnes));
+  margin: 0;
+  min-width: 0;
 }
 
 .galerie-button {
@@ -268,6 +279,8 @@ const {
 .galerie-button img {
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   display: block;
   border-radius: 12px;
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -425,29 +438,20 @@ const {
 }
 
 @media (max-width: 1000px) {
-  .galerie-masonry {
-    column-count: 2;
+  .galerie-grille {
+    --colonnes: min(var(--colonnes-max), 2);
   }
 }
 
 @media (max-width: 700px) {
   .galerie-section {
-    padding: 2rem 5%;
+    padding: var(--espace-section) var(--marge-page);
   }
 
-  @media (max-width: 700px) {
-  .galerie-contenu {
-    padding-inline: 5%;
-  }
-}
 
-  .galerie-masonry {
-    column-count: 1;
-    column-gap: 0;
-  }
-
-  .galerie-item {
-    margin-bottom: 1.25rem;
+  .galerie-grille {
+    --colonnes: 1;
+    --ecart: 1.25rem;
   }
 
   .lightbox {

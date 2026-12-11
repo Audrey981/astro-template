@@ -3,8 +3,11 @@ import { withBase } from '../utils/url.ts';
 import { siteConfig } from '../config/site.ts';
 interface Lien {
   label: string;
+  /** Intitulé raccourci pour le menu horizontal (sinon label) */
+  court?: string;
   href: string;
   external?: boolean;
+  accent?: boolean;
 }
 
 interface Props {
@@ -12,7 +15,10 @@ interface Props {
 }
 
 const {
-  liens = siteConfig.navigation.map((l) => ({ ...l, href: withBase(l.href) }))
+  // Sans « Accueil » (href vide) : le logo ramène déjà à l'accueil
+  liens = siteConfig.navigation
+    .filter((l) => l.href !== '')
+    .map((l) => ({ ...l, href: withBase(l.href) }))
 } = Astro.props;
 ---
 
@@ -21,11 +27,12 @@ const {
     {liens.map((lien) => (
       <li>
         <a
+          class={lien.accent ? "lien-accent" : undefined}
           href={lien.href}
           target={lien.external ? "_blank" : undefined}
           rel={lien.external ? "noopener noreferrer" : undefined}
         >
-          {lien.label}
+          {lien.court ?? lien.label}
         </a>
       </li>
     ))}
@@ -47,6 +54,7 @@ const {
     {liens.map((lien) => (
       <li>
         <a
+          class={lien.accent ? "lien-accent" : undefined}
           href={lien.href}
           target={lien.external ? "_blank" : undefined}
           rel={lien.external ? "noopener noreferrer" : undefined}
@@ -84,7 +92,7 @@ const {
 .desktop-links {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1rem;
   font-size: var(--text-sm);
 }
 
@@ -104,6 +112,27 @@ const {
 .mobile-panel a:hover,
 .mobile-panel a:focus-visible {
   color: var(--color-text-titre);
+}
+
+/* Lien mis en avant (accent: true dans siteConfig.navigation), ex. une activité à part entière */
+.desktop-links a.lien-accent {
+  padding: 0 0.9rem;
+  border: 2px solid var(--color-marque);
+  border-radius: 999px;
+  color: var(--color-text-titre);
+  font-weight: 600;
+}
+
+.desktop-links a.lien-accent:hover,
+.desktop-links a.lien-accent:focus-visible {
+  background: var(--color-button);
+  border-color: var(--color-button);
+  color: var(--color-button-text);
+}
+
+.mobile-panel a.lien-accent {
+  color: var(--color-text-titre);
+  font-weight: 600;
 }
 
 /* Desktop par défaut */
@@ -158,7 +187,8 @@ const {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Mobile uniquement */
+/* Menu replié jusqu'à 900 px. Seuil à ajuster selon le nombre et la longueur des liens
+   (et le même dans Header.astro, pour le bouton « Appeler ») : mesurer la largeur où ils ne tiennent plus. */
 @media (max-width: 900px) {
   .desktop-links {
     display: none;
@@ -180,7 +210,7 @@ const {
     padding: 0.85rem 0.9rem;
     background: var(--color-bg1);
     color: var(--color-text);
-    border: 1px solid rgba(140, 106, 42, 0.18);
+    border: 1px solid color-mix(in oklch, var(--color-marque) 25%, transparent);
     border-radius: 0.9rem;
     box-shadow: 0 10px 20px rgba(60, 40, 10, 0.08);
     z-index: 20;

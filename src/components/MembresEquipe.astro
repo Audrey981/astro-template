@@ -20,10 +20,10 @@ const {
 
 <section class="equipe-section">
   <div class="equipe-inner">
-    <h2 set:html={titre} data-aos="fade-up"/>
+    <h2 set:html={titre} data-apparition/>
     <div class="equipe">
       {membres.map((membre, index) => (
-        <div class="membre" data-aos="fade-up" data-aos-delay={Math.min(index * 100, 400)}>
+        <div class="membre" data-apparition>
           {membre.image && (
   <img
     src={membre.image}

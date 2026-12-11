@@ -1,0 +1,107 @@
+---
+// Page de conditions générales de vente (une par activité).
+// Le contenu sera fourni par le client : chaque section affiche « [À compléter] » tant que son texte est vide.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site.ts';
+
+interface Section {
+  titre: string;
+  texte?: string;
+}
+
+interface Props {
+  activite: string;
+  chemin: string;
+  introduction: string;
+  sections: Section[];
+  miseAJour?: string;
+}
+
+const { activite, chemin, introduction, sections, miseAJour } = Astro.props;
+const l = siteConfig.legal;
+---
+
+<BaseLayout
+  title={`Conditions générales de vente, ${activite}`}
+  description={`Conditions générales de vente de ${activite} (${l.raisonSociale}).`}
+  canonical={`/${chemin}`}
+>
+  <section class="mentions">
+    <div class="container">
+      <h1>Conditions générales de vente : {activite}</h1>
+
+      <div class="bloc" data-apparition>
+        <p>{introduction}</p>
+        <p>{l.raisonSociale}, {l.formeJuridique}, SIRET {l.siret}, siège social : {l.adresseSiege}.</p>
+        <p class="a-completer">[À compléter : texte des conditions générales de vente à fournir par le client.]</p>
+      </div>
+
+      {sections.map((s, i) => (
+        <div class="bloc" data-apparition>
+          <h2>{`Article ${i + 1} : ${s.titre}`}</h2>
+          {s.texte ? <p>{s.texte}</p> : <p class="a-completer">[À compléter]</p>}
+        </div>
+      ))}
+
+      {miseAJour && <p class="mise-a-jour">Dernière mise à jour : {miseAJour}</p>}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .mentions {
+    background-color: var(--color-blanc-lin);
+    color: var(--color-gris-fonce);
+    width: 100%;
+    padding-block: clamp(2rem, 6vw, 4rem);
+  }
+
+  .container {
+    max-width: 800px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 5%, 3rem);
+  }
+
+  h1 {
+    margin-bottom: 2.5rem;
+  }
+
+  .bloc {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid oklch(0 0 0 / 0.10);
+  }
+
+  .bloc:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .bloc h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .bloc p {
+    line-height: 1.7;
+  }
+
+  a {
+    color: var(--color-gris-fonce);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    opacity: 0.7;
+  }
+
+  .a-completer {
+    font-style: italic;
+    color: var(--color-text-titre);
+  }
+
+  .mise-a-jour {
+    font-size: var(--text-sm);
+    margin-top: 2rem;
+  }
+</style>

@@ -1,155 +1,186 @@
 ---
+// Grandes cartes cliquables « Nos métiers » : photo, titre, phrase courte, invitation à découvrir.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { withBase } from '../utils/url.ts';
+
 interface Carte {
-  image: any;
-  imageAlt: string;
-  imageWidth: number;
-  imageHeight: number;
+  image: ImageMetadata;
+  imageAlt?: string;
   titre: string;
   texte: string;
   lien?: string;
+  /** Texte d'invitation en bas de carte, ex. « Découvrir nos créations » */
+  action?: string;
 }
 
 interface Props {
   titre?: string;
+  intro?: string;
   cartes?: Carte[];
 }
 
 const {
   titre = "Nos services",
+  intro,
   cartes = []
 } = Astro.props;
 ---
 
 <section class="services">
-  <div class="container">
+  <div class="entete" data-apparition>
     <h2>{titre}</h2>
-    <div class="cards">
-      {cartes.map((carte) => (
-        <a href={carte.lien ?? withBase('contact')} class="card">
-          <img
-            src={carte.image.src}
-            alt={carte.imageAlt}
-            width={carte.imageWidth}
-            height={carte.imageHeight}
-          />
-          <div class="text">
-            <strong>{carte.titre}</strong><br />
-            {carte.texte}
+    {intro && <p>{intro}</p>}
+  </div>
+
+  <ul class="cartes">
+    {cartes.map((carte) => (
+      <li data-apparition>
+        <a href={carte.lien ?? withBase('contact')} class="carte">
+          <div class="carte-image">
+            <Image
+              src={carte.image}
+              alt={carte.imageAlt ?? ""}
+              widths={[400, 800]}
+              sizes="(max-width: 860px) 90vw, 360px"
+            />
+          </div>
+          <div class="carte-texte">
+            <h3>{carte.titre}</h3>
+            <p>{carte.texte}</p>
+            <span class="carte-action">{carte.action ?? "En savoir plus"} <span aria-hidden="true">→</span></span>
           </div>
         </a>
-      ))}
-    </div>
-  </div>
+      </li>
+    ))}
+  </ul>
 </section>
 
-    <style>
-
+<style>
+/* Espacements communs : voir --espace-section et --marge-page dans global.css */
 .services {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  padding: 1rem 2%;
-  text-align: center;
+  padding: var(--espace-section) var(--marge-page);
   background-color: var(--color-bg2);
   color: var(--color-text);
 }
-.cards {
-  display: flex;
-  flex: 1;
-  align-items: stretch;
-  justify-content: space-between;
-  gap: 15px;
-  margin: 20px auto 0;
-  flex-wrap: wrap;
+
+.entete {
+  max-width: 60ch;
+  margin: 0 auto 2rem;
+  text-align: center;
 }
 
-.cards > a {
+.entete p {
+  margin: 0;
+}
+
+/* Grille : 3 colonnes égales (1fr = une part de la place disponible) */
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carte {
   display: flex;
-  flex: 0 0 auto;
   flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  width: 220px;
-  padding: 16px;
-  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg, 16px);
+  background: var(--color-bg1);
   color: var(--color-text);
-  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 60, 66, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.cards img {
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  border-radius: 12px;
-  border: 2px solid var(--color-text);
+.carte-image {
+  overflow: hidden;
+}
+
+.carte-image img {
   display: block;
-  transition: transform 0.2s ease;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.4s ease;
 }
 
-.cards > a:hover img {
-  transform: scale(1.05);
-  filter: brightness(0.85);
-}
-
-.cards a {
-  font-size: 18px;
-}
-
-.cards .card {
+.carte-texte {
   display: flex;
-  flex: 0 0 auto;
   flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  width: 250px;
-  padding: 16px;
-  box-sizing: border-box;
-  color: #1f2937;
+  flex: 1;
+  gap: 0.5rem;
+  padding: 1.25rem 1.5rem 1.5rem;
 }
 
-.cards > [class*="card-"]:hover img {
-  transform: scale(1.05);
-  filter: sepia(0.6);
+.carte-texte h3,
+.carte-action {
+  hyphens: manual;
 }
 
-@media screen and (max-width: 900px) {
-  .services {
-    padding: 2rem 0;
-  }
-  .services .cards {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
-  }
-  .card {
-    width: 100%;
-    max-width: 380px;
-    margin: 0 auto;
-  }
-  .services p,
-  .services .text,
-  .services a {
-    font-size: clamp(15px, 3.8vw, 16px);
-    line-height: 1.6;
+.carte-texte h3 {
+  margin: 0;
+  color: var(--color-text-titre);
+}
+
+.carte-texte p {
+  flex: 1;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.carte-action {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: var(--color-text-titre);
+}
+
+.carte-action span {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.carte:hover,
+.carte:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05), 0 16px 32px rgba(0, 60, 66, 0.12);
+}
+
+.carte:hover .carte-image img,
+.carte:focus-visible .carte-image img {
+  transform: scale(1.04);
+}
+
+.carte:hover .carte-action span,
+.carte:focus-visible .carte-action span {
+  transform: translateX(4px);
+}
+
+@media (max-width: 1100px) {
+  .cartes {
+    gap: 1.25rem;
   }
 }
 
-@media (max-width: 700px) {
-  .cards > a {
-    width: 100%;
-    max-width: 320px;
-    margin: 0 auto 20px;
-  }
-  .cards img {
-    max-height: 120px !important;
-    width: auto !important;
-    height: auto !important;
-  }
-  .cards > a {
-    gap: 8px !important;
+/* 3 colonnes puis 1 : évite une carte seule sur sa ligne */
+@media (max-width: 860px) {
+  .cartes {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 480px;
+    margin-inline: auto;
   }
 }
-    </style>
+
+@media (prefers-reduced-motion: reduce) {
+  .carte,
+  .carte-image img,
+  .carte-action span {
+    transition: none;
+  }
+}
+</style>

@@ -1,0 +1,23 @@
+---
+// Exemple de page de CGV (gabarit : src/components/Cgv.astro).
+// Une page par activité si besoin (dupliquer ce fichier et l'ajouter à siteConfig.pagesLegales).
+// Chaque section affiche « [À compléter] » tant que son texte est vide.
+import Cgv from '../components/Cgv.astro';
+import { siteConfig } from '../config/site.ts';
+
+const sections = [
+  { titre: "Objet et champ d'application" },
+  { titre: "Devis et commande" },
+  { titre: "Prix" },
+  { titre: "Conditions de paiement" },
+  { titre: "Droit de rétractation (clients particuliers)" },
+  { titre: "Médiation et litiges" }
+];
+---
+
+<Cgv
+  activite={siteConfig.name}
+  chemin="cgv"
+  introduction={`Les présentes conditions générales de vente s'appliquent aux prestations de ${siteConfig.name}.`}
+  sections={sections}
+/>

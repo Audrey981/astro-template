@@ -15,36 +15,36 @@ const h = siteConfig.hebergeur;
     <div class="container">
       <h1>Politique de confidentialité</h1>
 
-      <div class="bloc" data-aos="fade-up">
+      <div class="bloc" data-apparition>
         <h2>Responsable</h2>
         <p>Cette page décrit la manière dont le site {siteConfig.name} traite les données personnelles.<br />
         Responsable : {l.raisonSociale}, {l.adresseSiege}<br />
         {siteConfig.email && <>E-mail : <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></>}</p>
       </div>
 
-      <div class="bloc" data-aos="fade-up">
+      <div class="bloc" data-apparition>
         <h2>Données collectées</h2>
         <p>Ce site ne comporte ni formulaire, ni espace client : il ne collecte aucune donnée personnelle.
         Si vous nous écrivez par e-mail ou nous appelez, vos coordonnées servent uniquement à vous répondre et ne sont pas transmises à des tiers.</p>
       </div>
 
-      <div class="bloc" data-aos="fade-up">
+      <div class="bloc" data-apparition>
         <h2>Cookies, traceurs et ressources externes</h2>
         <p>Ce site ne dépose aucun cookie et n'utilise aucun traceur ni outil de mesure d'audience.
         Toutes ses ressources (textes, images, polices, scripts) sont servies depuis le site lui-même : aucune n'est chargée depuis un site tiers.</p>
       </div>
 
-      <div class="bloc" data-aos="fade-up">
+      <div class="bloc" data-apparition>
         <h2>Hébergement</h2>
         <p>Comme tout hébergeur, {h.nom} peut enregistrer techniquement l'adresse IP des visiteurs dans ses journaux de connexion, pour assurer la sécurité et le bon fonctionnement du service.</p>
       </div>
 
-      <div class="bloc" data-aos="fade-up">
+      <div class="bloc" data-apparition>
         <h2>Liens externes</h2>
         <p>Le site peut contenir des liens vers des sites tiers, qui ont leurs propres politiques de confidentialité.</p>
       </div>
 
-      <div class="bloc" data-aos="fade-up">
+      <div class="bloc" data-apparition>
         <h2>Vos droits</h2>
         <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données.
         {siteConfig.email && <>Pour l'exercer : <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>. </>}

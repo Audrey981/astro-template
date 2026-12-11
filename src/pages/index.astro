@@ -20,7 +20,7 @@ const fichiersGalerie = import.meta.glob<{ default: ImageMetadata }>('../images/
 const realisations = Object.keys(fichiersGalerie).sort().map((cle, i) => {
   const img = fichiersGalerie[cle].default;
   return {
-    image: img.src,
+    image: img,
     imageAlt: `Réalisation d'exemple n° ${i + 1}`,
     imageWidth: img.width,
     imageHeight: img.height
@@ -63,8 +63,10 @@ const faqSchema = {
     titre="Titre principal de la page d'accueil"
     image={imageHero}
     imageAlt="Image d'exemple"
-    lienLabel="Nous contacter"
-    lienHref={withBase('contact')}
+    lienLabel={`Appeler le ${siteConfig.telephoneAffiche}`}
+    lienHref={`tel:${siteConfig.telephone}`}
+    lien2Label="Demander un devis"
+    lien2Href={withBase('contact')}
   >
     <h2>Sous-titre : l'activité et la zone géographique</h2>
     <p>

@@ -23,10 +23,10 @@ const {
 
 <section class="etapes">
   <div class="container">
-    <h2 data-aos="fade-up">{titre}</h2>
-      {intro && <p class="etapes-intro" set:html={intro} data-aos="fade-up" data-aos-delay="100" />}
+    <h2 data-apparition>{titre}</h2>
+      {intro && <p class="etapes-intro" set:html={intro} data-apparition />}
     {etapes.map((etape, index) => (
-      <div class="etape" data-aos="fade-up" data-aos-delay={index * 100}>
+      <div class="etape" data-apparition>
         <div class="etape-name">
           <h3>{etape.titre}</h3>
         </div>
@@ -36,15 +36,21 @@ const {
       </div>
     ))}
     {lienTexte && (
-    <a href={lienHref} class="bouton-clair">{lienTexte}</a>
+    <a href={lienHref} class="bouton-fonce">{lienTexte}</a>
     )}
   </div>
 </section>
 
 
 <style>
+.etapes .container {
+  max-width: none;
+  padding-inline: 0;
+}
+
 
 .etapes {
+  padding: var(--espace-section) var(--marge-page);
   background: var(--bg-marble); 
   color: var(--color-text);
   display: flex; 
@@ -84,8 +90,8 @@ const {
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background-color: var(--color-text);
-  color: white;
+  background-color: var(--color-button);
+  color: var(--color-button-text);
   font-weight: bold;
   flex-shrink: 0;
 }

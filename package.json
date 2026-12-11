@@ -16,8 +16,6 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
-    "@fontsource/great-vibes": "^5.2.8",
-    "aos": "^2.3.4",
     "astro": "^7.4.14"
   }
 }

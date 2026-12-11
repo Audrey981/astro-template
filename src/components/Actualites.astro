@@ -1,0 +1,135 @@
+---
+// Actualités : cartes (image, date, titre, texte, lien facultatif).
+// Les données viennent de src/data/actualites.ts (provisoires aujourd'hui, Storyblok plus tard).
+// Si la liste est vide, la section n'est pas affichée.
+import { Image } from 'astro:assets';
+import type { Actualite } from '../data/actualites.ts';
+import { withBase } from '../utils/url.ts';
+
+interface Props {
+  titre?: string;
+  intro?: string;
+  actualites: Actualite[];
+}
+
+const { titre = "Actualités", intro, actualites } = Astro.props;
+
+// Lien interne (« contact ») : préfixe de base ajouté ; adresse complète ou mailto : inchangée.
+const lienHref = (href: string) => (/^(https?:|mailto:|tel:|\/|#)/.test(href) ? href : withBase(href));
+
+const formatDate = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+{actualites.length > 0 && (
+  <section class="actualites" aria-labelledby="titre-actualites">
+    <div class="container">
+      <h2 id="titre-actualites" data-apparition>{titre}</h2>
+      {intro && <p class="actualites-intro" data-apparition>{intro}</p>}
+
+      <div class="actualites-liste">
+        {actualites.map((a, i) => (
+          <article class="actualite" data-apparition>
+            {a.image && (
+              <Image
+                src={a.image.src}
+                alt={a.image.alt}
+                {...(typeof a.image.src === 'string'
+                  ? { width: a.image.width ?? 800, height: a.image.height ?? 600 }
+                  : {})}
+                widths={[400, 800]}
+                sizes="(max-width: 900px) 100vw, 400px"
+              />
+            )}
+            <div class="actualite-texte">
+              <time datetime={a.date}>{formatDate(a.date)}</time>
+              <h3>{a.titre}</h3>
+              <p>{a.texte}</p>
+              {a.lien && (/^https?:/.test(a.lien.href)
+                ? <a class="actualite-lien" href={a.lien.href} target="_blank" rel="noopener noreferrer">{a.lien.label}<span class="visually-hidden"> (nouvel onglet)</span></a>
+                : <a class="actualite-lien" href={lienHref(a.lien.href)}>{a.lien.label}</a>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+.actualites {
+  padding: var(--espace-section) 0;
+  background: var(--color-bg1);
+}
+
+.actualites h2 {
+  text-align: center;
+}
+
+.actualites-intro {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 60ch;
+}
+
+.actualites-liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.actualite {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-bg2);
+  border-radius: var(--radius-md);
+}
+
+.actualite :global(img) {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.actualite-texte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-6) var(--space-6);
+}
+
+.actualite time {
+  font-size: var(--text-sm);
+  color: var(--color-text-titre);
+  font-weight: 600;
+}
+
+.actualite h3,
+.actualite p {
+  margin: 0;
+}
+
+.actualite p {
+  font-size: var(--text-sm);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.actualite-lien {
+  align-self: flex-start;
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-titre);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+</style>

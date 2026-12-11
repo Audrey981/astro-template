@@ -16,10 +16,11 @@ const h = siteConfig.hebergeur;
     <div class="container">
       <h1>Mentions légales</h1>
 
-      <div class="bloc" data-aos="fade-up">
+      <div class="bloc" data-apparition>
         <h2>Éditeur du site</h2>
         <p>{l.raisonSociale} ({l.formeJuridique})<br />
         SIRET : {l.siret}<br />
+        {l.tvaIntra && <>N° de TVA intracommunautaire : {l.tvaIntra}<br /></>}
         {l.adresseSiege}<br />
         {siteConfig.email && <>E-mail : <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a><br /></>}
         {siteConfig.telephone && <>Téléphone : <a href={`tel:${siteConfig.telephone}`}>{siteConfig.telephoneAffiche}</a><br /></>}
@@ -27,29 +28,29 @@ const h = siteConfig.hebergeur;
       </div>
 
       {siteConfig.createur && (
-        <div class="bloc" data-aos="fade-up">
+        <div class="bloc" data-apparition>
           <h2>Réalisation du site</h2>
           <p>Site réalisé par : {siteConfig.createur.nom}</p>
         </div>
       )}
 
-      <div class="bloc" data-aos="fade-up">
+      <div class="bloc" data-apparition>
         <h2>Hébergement</h2>
         <p>{h.nom}<br />
         {h.adresse}<br />
         <a href={h.site} target="_blank" rel="noopener noreferrer">{h.site}</a></p>
       </div>
 
-      <div class="bloc" data-aos="fade-up">
+      <div class="bloc" data-apparition>
         <h2>Propriété intellectuelle</h2>
         <p>Sauf mention contraire, les textes présents sur ce site sont la propriété de l'éditeur.<br />
           {l.identiteGraphique && <>Identité graphique : {l.identiteGraphique}.<br /></>}
           {siteConfig.creditsPhotos && <>Photographies : {siteConfig.creditsPhotos.nom}, utilisées avec autorisation.<br /></>}
-          Polices : Satoshi (Indian Type Foundry), Great Vibes (SIL Open Font License).<br />
+          Polices : Satoshi (Indian Type Foundry, ITF Free Font License), Bricolage Grotesque (Atelier Triay, SIL Open Font License).<br />
           Toute reproduction, représentation ou utilisation sans autorisation préalable est interdite.</p>
       </div>
 
-      <div class="bloc" data-aos="fade-up">
+      <div class="bloc" data-apparition>
         <h2>Données personnelles</h2>
         <p>Pour toute information sur le traitement des données personnelles, consultez la <a href={withBase('politiqueconfidentialite')}>politique de confidentialité</a>.</p>
       </div>

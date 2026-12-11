@@ -16,13 +16,13 @@ const {
 ---
 
 <section class="faq-section">
-  <h2 data-aos="fade-up">{titre}</h2>
+  <h2 data-apparition>{titre}</h2>
   {questions.map((item, index) => {
     const answerId = `faq-answer-${index}`;
     const buttonId = `faq-button-${index}`;
 
     return (
-      <div class="faq-item" data-aos="fade-up" data-aos-delay={index * 100}>
+      <div class="faq-item" data-apparition>
         <h3 class="faq-question">
           <button
             type="button"
@@ -54,7 +54,7 @@ const {
 
 .faq-section {
   background: var(--color-bg2);
-  padding: 2rem 10%;
+  padding: var(--espace-section) var(--marge-page);
 }
 
 .faq-section h2 {
@@ -115,7 +115,7 @@ const {
 
 @media (max-width: 900px) {
   .faq-section {
-    padding: 2rem 5%;
+    padding: var(--espace-section) var(--marge-page);
   }
 }
     </style>

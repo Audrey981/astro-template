@@ -5,6 +5,8 @@ interface Props {
   liste?: string[];
   texteSuite?: string;
   couleurPuces?: string;
+  /** Fond coloré (celui de la FAQ et du pied de page) pour rythmer la page */
+  fond?: boolean;
 }
 
 const {
@@ -13,13 +15,14 @@ const {
   liste = [],
   texteSuite = "",
   couleurPuces = "var(--color-button)",
+  fond = false,
 } = Astro.props;
 ---
 
-<section class="tarifs">
-  <h2>{titre}</h2>
-  <p>
-    <span set:html={texte} />
+<section class:list={["tarifs", { fond }]}>
+  <div class="tarifs-contenu">
+    <h2>{titre}</h2>
+    {texte && <p set:html={texte} />}
     {liste.length > 0 && (
       <ul class="liste-centree" style={`--puce-color: ${couleurPuces}`}>
         {liste.map((item) => (
@@ -27,31 +30,49 @@ const {
         ))}
       </ul>
     )}
-    <span set:html={texteSuite} />
-  </p>
+    {texteSuite && <p class="suite" set:html={texteSuite} />}
+  </div>
 </section>
 
-
-    <style>
-
+<style>
 .tarifs {
-  padding: 2% 10%;
-  text-align: center;
+  padding: var(--espace-section) var(--marge-page);
   background-color: var(--color-bg1);
   color: var(--color-text);
 }
 
-.tarifs p {
+.tarifs.fond {
+  background-color: var(--color-bg2);
+}
+
+.tarifs-contenu {
+  max-width: 760px;
+  margin-inline: auto;
   text-align: center;
 }
 
+.tarifs h2 {
+  margin-top: 0;
+}
+
+/* Liste centrée comme un bloc, texte aligné à gauche à l'intérieur */
 .liste-centree {
-  max-width: 600px;
-  margin: auto;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.25rem auto;
+  padding-left: 1.25rem;
   text-align: left;
+}
+
+.liste-centree li {
+  margin-bottom: 0.35rem;
 }
 
 .liste-centree li::marker {
   color: var(--puce-color);
 }
-    </style>
+
+.suite {
+  margin-bottom: 0;
+}
+</style>

@@ -16,7 +16,7 @@ image
 ---
 
 <div class="hero-service" style={`--bg: url(${image.src})`}>
-  <div class="hero-service-inner" data-aos="zoom-in">
+  <div class="hero-service-inner" data-apparition>
     <div class="hero-service-title">
       <h2>{titre}</h2>
     </div>
@@ -25,7 +25,7 @@ image
       <div class="secondary-text">
         <slot />
       </div>
-      <a href={lienHref} class="bouton-fonce">{lienLabel}</a>
+      {lienLabel && <a href={lienHref} class="bouton-fonce">{lienLabel}</a>}
     </div>
   </div>
 </div>
@@ -75,6 +75,13 @@ image
   min-width: 0;
 }
 
+/* Titre sur un fond semi-opaque, comme le texte : lisible même sur une photo chargée */
+.hero-service-title {
+  padding: 1.25rem 1.5rem;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 1rem;
+}
+
 .hero-service-title h2 {
   margin: 0;
   color: var(--color-text);
@@ -85,7 +92,7 @@ image
   position: relative;
   z-index: 2;
   padding: 1.25rem 1.5rem;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(2px);
   border-radius: 1rem;
   display: flex;

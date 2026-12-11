@@ -1,105 +1,128 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { withBase } from '../utils/url.ts';
 import { Image } from 'astro:assets';
-import monImage from '../images/404.webp';
+import { withBase } from '../utils/url.ts';
+import { siteConfig } from '../config/site.ts';
+import logoIcone from '../images/logo.svg';
+
+// Raccourcis pour retrouver son chemin : les pages principales du menu, sauf l'accueil
+const raccourcis = siteConfig.navigation.filter((l) => l.href !== '');
 ---
 
 <BaseLayout
-  title="Erreur 404"
-  description="Page d'erreur 404"
+  title="Page introuvable"
+  description="Cette page n'existe pas ou n'est plus disponible."
   noindex
 >
-  <section class="error-404">
-    <div class="container">
-      <p class="surtitle">Erreur 404</p>
-      <h1>Oups ! Cette page est introuvable.</h1>
+  <section class="erreur-404">
+    <div class="contenu">
+      <Image src={logoIcone} alt="" height={120} class="logo-404" loading="eager" />
 
-      <div class="image-wrap">
-        <Image
-          src={monImage}
-          alt=""
-          width={260}
-          sizes="(max-width: 700px) 60vw, 260px"
-          class="error-image"
-        />
-      </div>
+      <p class="surtitre">Erreur 404</p>
+      <h1>Cette page est introuvable</h1>
 
       <p class="intro">
-        La page que vous cherchez n’est pas ici, ou n'est plus disponible.<br>Revenez à l'accueil pour poursuivre votre visite.
+        La page que vous cherchez n'existe pas ou n'est plus disponible.
+        Revenez à l'accueil, ou choisissez directement ce qui vous intéresse.
       </p>
 
-      <div class="cta">
-    <a href={withBase('')} class="bouton-fonce">Retourner à l'accueil</a>
-  </div>
+      <div class="boutons">
+        <a href={withBase('')} class="bouton-fonce">Retourner à l'accueil</a>
+        {siteConfig.telephone && (
+          <a href={`tel:${siteConfig.telephone}`} class="bouton-clair">Appeler le {siteConfig.telephoneAffiche}</a>
+        )}
+      </div>
 
-     
+      <nav aria-label="Pages principales">
+        <ul class="raccourcis">
+          {raccourcis.map((lien) => (
+            <li><a href={withBase(lien.href)}>{lien.label}</a></li>
+          ))}
+        </ul>
+      </nav>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .error-404 {
-    padding-block: clamp(3rem, 8vw, 6rem);
-    background: var(--color-blanc-lin);
-    color: var(--color-gris-fonce);
-    min-height: 70vh;
+  .erreur-404 {
     display: flex;
     align-items: center;
-  }
-
-  .container {
-    width: min(100%, 760px);
-    margin-inline: auto;
-    padding-inline: clamp(1rem, 5vw, 2rem);
+    justify-content: center;
+    min-height: 65vh;
+    padding: clamp(3rem, 8vw, 5rem) 5%;
+    background: var(--color-bg1);
+    color: var(--color-text);
     text-align: center;
   }
 
-  .surtitle {
-    margin-bottom: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    opacity: 0.7;
-    font-size: 0.95rem;
+  .contenu {
+    width: min(100%, 720px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
-  h1 {
+  .logo-404 {
+    width: 120px;
+    height: auto;
     margin-bottom: 1.5rem;
   }
 
-  .image-wrap {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 1.75rem;
+  .surtitre {
+    margin: 0 0 0.5rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-titre);
   }
 
-  :global(.error-image) {
-    width: min(260px, 60vw);
-    height: auto;
-    border-radius: 1rem;
+  h1 {
+    margin: 0 0 1.25rem;
+    max-width: none;
   }
 
   .intro {
     max-width: 34rem;
-    margin: 0 auto 1.75rem;
+    margin: 0 0 1.5rem;
     line-height: 1.7;
   }
 
-  .cta {
-    display: inline-flex;
-    align-items: center;
+  .boutons {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    min-height: 44px;
-    padding: 0.9rem 1.3rem;
-    border-radius: 999px;
-    text-decoration: none;
-    background: var(--color-gris-fonce);
-    color: var(--color-blanc-lin);
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
   }
 
-  .cta:hover {
-    opacity: 0.92;
-    transform: translateY(-1px);
+  .boutons a {
+    margin: 0;
+  }
+
+  .raccourcis {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--color-bg2);
+    list-style: none;
+  }
+
+  .raccourcis a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-text-titre);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .raccourcis a:hover,
+  .raccourcis a:focus-visible {
+    text-decoration-thickness: 2px;
   }
 </style>

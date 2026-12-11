@@ -20,7 +20,7 @@ const {
 
 <section class="presentation">
   <div class="presentation-inner">
-    <div class="text-block" data-aos="fade-up">
+    <div class="text-block" data-apparition>
       {titre && (
         <div class="main-text">
           <h2>{titre}</h2>
@@ -33,7 +33,7 @@ const {
     </div>
 
     {(boutonTexte || sapImage) && (
-      <div class="cta" data-aos="fade-up" data-aos-delay="200">
+      <div class="cta" data-apparition>
         <div class="texte-cta">
           {boutonTexte && boutonLien && (
             <a href={boutonLien} class="bouton-fonce">{boutonTexte}</a>

@@ -13,6 +13,9 @@ import Presse from '../components/Presse.astro';
 import Slider from '../components/Slider.astro';
 import Nav from '../components/Nav.astro';
 import Logo from '../components/Logo.astro';
+import Actualites from '../components/Actualites.astro';
+import { withBase } from '../utils/url.ts';
+import { getActualites } from '../data/actualites.ts';
 
 import fond from '../images/fond.webp';
 import section1 from '../images/section-1.webp';
@@ -25,11 +28,13 @@ import g5 from '../images/galerie-05.webp';
 const cartes = [g2, g3, g5].map((img, i) => ({
   image: img,
   imageAlt: "",
-  imageWidth: img.width,
-  imageHeight: img.height,
   titre: `Service ${i + 1}`,
-  texte: "Courte description du service."
+  texte: "Courte description du service.",
+  lien: withBase('contact'),
+  action: `Découvrir le service ${i + 1}`
 }));
+
+const actualites = await getActualites(3);
 ---
 
 <BaseLayout
@@ -59,6 +64,16 @@ const cartes = [g2, g3, g5].map((img, i) => ({
     imageAlt=""
   />
 
+  <p class="nom">BlocTexteImage (options inverse et fond)</p>
+  <BlocTexteImage
+    titre="Image à gauche, sur fond coloré"
+    texte="<p>Option <code>inverse</code> pour alterner quand plusieurs blocs se suivent, option <code>fond</code> pour rythmer la page.</p>"
+    image={section1}
+    imageAlt=""
+    inverse
+    fond
+  />
+
   <p class="nom">Etapes</p>
   <Etapes
     titre="Comment ça se passe ?"
@@ -70,10 +85,13 @@ const cartes = [g2, g3, g5].map((img, i) => ({
   />
 
   <p class="nom">Servicescards</p>
-  <Servicescards cartes={cartes} />
+  <Servicescards titre="Nos services" cartes={cartes} />
+
+  <p class="nom">Actualites (données : src/data/actualites.ts)</p>
+  <Actualites intro="Les dernières nouvelles de l'entreprise." actualites={actualites} />
 
   <p class="nom">TexteListe</p>
-  <TexteListe titre="Tarifs" texte="Texte d'introduction :" liste={["Prestation A", "Prestation B", "Prestation C"]} texteSuite="Texte de conclusion." />
+  <TexteListe titre="Tarifs" texte="Texte d'introduction :" liste={["Prestation A", "Prestation B", "Prestation C"]} texteSuite="Texte de conclusion." fond />
 
   <p class="nom">MembresEquipe</p>
   <MembresEquipe

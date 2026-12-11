@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { withBase } from '../utils/url.ts';
 import type { ImageMetadata } from 'astro';
 
@@ -15,7 +16,7 @@ interface Props {
 const {
   titre,
   lienLabel,
-  lienHref = withBase('apropos'),
+  lienHref = withBase('contact'),
   image,
   imageAlt,
   imageWidth = 600,
@@ -24,17 +25,16 @@ const {
 ---
 
 <div class="hero">
-  <div class="hero-img" data-aos="fade-right">
-    <img
-      src={image.src}
+  <div class="hero-img" data-apparition>
+    <Image
+      src={image}
       alt={imageAlt}
-      width={imageWidth}
-      height={imageHeight}
-      loading="lazy"
+      widths={[480, 800, 1200]}
+      sizes="(max-width: 900px) 90vw, 600px"
     />
   </div>
 
-  <div class="text-hero" data-aos="fade-left">
+  <div class="text-hero" data-apparition>
     <div class="main-text"><h2>{titre}</h2></div>
 
     <div class="secondary-text">
@@ -56,7 +56,7 @@ const {
   justify-content: space-between;
   gap: clamp(1.5rem, 4vw, 3rem);
   margin: 0;
-  padding: clamp(2rem, 5vw, 4rem) 10%;
+  padding: var(--espace-section) var(--marge-page);
 }
 
 .text-hero {
@@ -119,7 +119,7 @@ const {
   .hero {
     flex-direction: column;
     align-items: center;
-    padding: 2rem 1rem;
+    padding: var(--espace-section) var(--marge-page);
     text-align: center;
   }
 
