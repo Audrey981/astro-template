@@ -16,7 +16,10 @@ const {
 // PUBLIC_NOINDEX=true (préproduction) : aucune page n'est indexée.
 const sansIndexation = noindex || import.meta.env.PUBLIC_NOINDEX === 'true';
 
-const canonicalAbsolute = absoluteUrl(siteConfig.url, canonical);
+// Accueil avec « / » final, comme dans le plan du site (une seule forme d'adresse)
+const canonicalAbsolute = canonical === '/' || canonical === ''
+  ? `${absoluteUrl(siteConfig.url)}/`
+  : absoluteUrl(siteConfig.url, canonical);
 const ogImageAbsolute = absoluteUrl(siteConfig.url, ogImage);
 const pageSchemas = Array.isArray(schema) ? schema : schema ? [schema] : [];
 
@@ -102,7 +105,8 @@ const csp = [
 
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonicalAbsolute} />
+{/* Pas de canonique sur une page non indexée (404, vitrine des composants) */}
+{!noindex && <link rel="canonical" href={canonicalAbsolute} />}
 <meta
   name="robots"
   content={sansIndexation ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large'}

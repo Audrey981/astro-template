@@ -26,6 +26,7 @@ sans ressource chargée depuis un site tiers**, télémétrie d'Astro désactiv�
 | `npm run build:github` | Même chose, en « noindex » (préproduction) |
 | `npm run preview` | Prévisualise `dist/` |
 | `npm run check-externes` | Vérifie `dist/` : aucune ressource externe, aucun script inline, aucun traceur |
+| `npm run check-seo` | Vérifie `dist/` : canoniques, plan du site, H1, titres, images, données structurées, Open Graph |
 
 Tous les scripts définissent `ASTRO_TELEMETRY_DISABLED=1` (syntaxe Linux/macOS).
 Pour le désactiver aussi en dehors des scripts : `npx astro telemetry disable`.
@@ -39,7 +40,7 @@ Dans le dépôt : **Settings → Pages → Source : GitHub Actions**.
 - Le site y est en `noindex` et le `robots.txt` bloque tout : seule la version finale est indexée.
 
 ### OVH, Amen (production)
-1. `npm run build` puis `npm run check-externes`
+1. `npm run build` puis `npm run check-externes` et `npm run check-seo`
 2. Envoyer **le contenu** de `dist/` en **SFTP** (FileZilla : protocole « SFTP », port 22), jamais en FTP simple
    (identifiants et fichiers transmis en clair), de préférence avec un compte dédié au site, à la racine du site :
    dossier `www/` chez OVH, dossier racine indiqué par Amen.
@@ -124,3 +125,22 @@ Les notions ci-dessous sont expliquées pas à pas dans [`GUIDE-DU-CODE.md`](GUI
 - **Pied de page** : grille alignée (logo + colonnes de même largeur).
 - **Icônes** : SVG en trait (`stroke="currentColor"`), pas d'emojis.
 
+
+## Avant chaque mise en ligne (liste de contrôle SEO)
+
+Automatique (après `npm run build`) :
+- [ ] `npm run check-externes` : aucune ressource externe, aucun script inline, aucun traceur.
+- [ ] `npm run check-seo` : canoniques et plan du site sur le vrai domaine, aucun localhost, pas de noindex
+      par erreur, un H1 par page, titres et descriptions uniques, images avec alt et dimensions,
+      données structurées dans leur balise et valides (JSON), Open Graph, HTTPS. Les « ⚠ » sont à relire.
+
+À la main, une fois le site en ligne :
+- [ ] Redirection `www.` activée dans `public/.htaccess` (si l'adresse du site commence par `https://www.`),
+      puis tester `http://domaine`, `http://www.domaine`, `https://domaine` : tout doit arriver sur l'adresse officielle.
+- [ ] Une adresse inexistante (`/nimporte-quoi`) affiche la page 404 avec un vrai code 404 (pas de « soft 404 »).
+- [ ] « Afficher le code source » sur 2 ou 3 pages : textes présents, canonique correcte.
+- [ ] Test des résultats enrichis de Google (search.google.com/test/rich-results) sur l'accueil et une page de service.
+- [ ] Aperçu de partage (Open Graph) : coller l'adresse dans une messagerie et vérifier titre, texte et image.
+- [ ] Search Console : propriété validée, plan du site envoyé (`/sitemap-index.xml`), pages clés inspectées
+      (canonique retenue par Google), données structurées sans erreur, puis Core Web Vitals après quelques semaines.
+- [ ] PageSpeed Insights sur l'accueil (mobile) : poids des images et Core Web Vitals.
