@@ -5,6 +5,8 @@ sans ressource chargée depuis un site tiers**, télémétrie d'Astro désactiv�
 
 ## Démarrer un nouveau projet
 
+0. Remplir **`PRODUCT.md`** avec le client, avant tout code : pour qui est le site, à quoi il sert,
+   comment on saura qu'il marche, ce qui est prévu ou non.
 1. Copier ce dépôt (bouton « Use this template » sur GitHub, ou copie du dossier sans `.git`).
 2. `npm install`
 3. Personnaliser **`src/config/site.ts`** : nom, domaine, coordonnées, mentions légales,
