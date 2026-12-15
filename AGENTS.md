@@ -21,6 +21,12 @@ Consult these guides before working on related tasks:
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
 
+## Produit
+
+Avant de rédiger des textes ou de faire un choix de design, lire `PRODUCT.md` :
+à qui s'adresse le site, l'action attendue du visiteur, le positionnement, ce qui est hors projet
+et les principes du projet. En cas de doute, ces principes tranchent.
+
 ## Conventions du modèle
 
 Voir la section « Conventions communes à tous les sites » du README et `GUIDE-DU-CODE.md` :
