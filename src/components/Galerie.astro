@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Creation {
@@ -26,6 +26,13 @@ const {
 // la dernière ligne incomplète est centrée.
 const n = creations.length;
 const colonnes = n <= 4 ? Math.max(n, 1) : n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : 3;
+
+// Version agrandie de chaque photo, générée à la construction : plus légère que l'original,
+// et toujours présente dans le site (Astro ne copie pas l'original d'une image venant
+// d'une collection de contenu, par exemple gérée dans Pages CMS).
+const agrandies = await Promise.all(
+  creations.map((c) => getImage({ src: c.image, width: Math.min(c.image.width, 1600), format: 'webp' }))
+);
 ---
 
 <section class="galerie-section">
@@ -42,7 +49,7 @@ const colonnes = n <= 4 ? Math.max(n, 1) : n % 3 === 0 ? 3 : n % 4 === 0 ? 4 : 3
             class="galerie-button"
             type="button"
             data-index={index}
-            data-image={creation.image.src}
+            data-image={agrandies[index].src}
             data-alt={creation.imageAlt}
             aria-label={`Agrandir l’image : ${creation.imageAlt}`}
           >
