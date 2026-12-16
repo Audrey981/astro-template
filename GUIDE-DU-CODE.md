@@ -1,7 +1,8 @@
 # Guide du code
 
 Ce guide explique les notions du modèle qui demandent un peu d'explication : images responsives,
-variables d'espacement, grid, apparition au défilement, slots nommés.
+variables d'espacement, grid, apparition au défilement, slots nommés, et les règles du
+premier écran (Hero).
 Le reste (structure des dossiers, composants avec `interface Props`, `<style>` dans chaque
 composant, variables de `global.css`, `withBase()`) suit les habitudes d'Astro.
 
@@ -171,6 +172,41 @@ const externe = (href?: string) => !!href && /^https?:\/\//.test(href);
 « Le lien commence-t-il par `http://` ou `https://` ? » Si oui, le lien reçoit
 `target="_blank"` (nouvel onglet), `rel="noopener noreferrer"` (sécurité : le site ouvert ne
 peut pas agir sur notre page) et le texte caché « (nouvel onglet) » pour les lecteurs d'écran.
+
+---
+
+## 8. Le premier écran (Hero) : règles d'expérience utilisateur
+
+Le premier écran décide si le visiteur reste. Ces règles viennent d'une comparaison avec
+le site de l'hôtel Sedrez (Redon) : lui sait faire ressentir avec une grande photo, nos
+sites savent dire clairement quoi et où. Le bon Hero fait les deux.
+
+1. **Dire quoi et où dans le H1.** Le métier et la zone géographique, avec les mots que
+   tapent les clients (« Terrassement et maçonnerie à Redon »). Pas de « Bienvenue chez… » :
+   c'est vide pour le visiteur comme pour Google.
+2. **Montrer le vrai.** Une vraie photo du client, de son lieu ou de son travail, visible
+   dès le premier écran, **aussi sur mobile**. Pas de motif décoratif, pas de photo de banque
+   d'images. Si les photos manquent, les demander (voir `CONTENU-A-VALIDER.md`).
+3. **Une seule idée par écran.** Titre + une ou deux phrases au plus avant le bouton.
+   Le reste du texte descend juste sous le Hero : il n'est pas perdu, il est mieux placé.
+4. **Bouton principal visible sans défiler**, sur ordinateur (fenêtre de 1366 × 768) comme
+   sur mobile (390 × 844). Si le titre fait plus de trois lignes, le raccourcir ou réduire
+   le texte, plutôt que de laisser le bouton sous la ligne de flottaison.
+5. **Un bouton dit ce qui se passe quand on clique** : « Appeler le 02 99… »,
+   « Prendre rendez-vous », « Demander un devis ». Une formule plus chaleureuse
+   (« Faisons ensemble le premier pas ») peut aller en accroche au-dessus, pas dans le bouton.
+   Un seul bouton plein (`.bouton-fonce`) ; une action secondaire éventuelle en `.bouton-clair`.
+6. **L'action principale reste accessible** pendant tout le défilement : bouton téléphone
+   ou contact dans l'en-tête sur mobile (déjà dans le modèle), ou bouton collé en bas
+   de l'écran.
+7. **Une information utile et datée a sa place en haut** (bandeau : congés, prochaines
+   dates, nouveauté), mais une seule, courte, et modifiable par le client dans le CMS.
+
+**Vérification avant livraison** : capture du premier écran en 1366 × 768 et en 390 × 844.
+Sur chacune, on doit voir sans défiler : le H1, une vraie image, le bouton principal.
+
+> À améliorer dans le modèle : sur mobile, l'image du Hero passe sous les boutons et sort du
+> premier écran (règle 2).
 
 ---
 
