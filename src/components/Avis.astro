@@ -113,6 +113,7 @@ const externe = (href?: string) => !!href && /^https?:\/\//.test(href);
   line-height: 1.6;
   flex-grow: 1;
   text-align: left;
+  hyphens: manual;   /* pas de mots coupés dans les citations */
 }
 
 .avis-item {
@@ -174,13 +175,13 @@ const externe = (href?: string) => !!href && /^https?:\/\//.test(href);
 }
 
 .avis-item p::before {
-  content: "« ";
+  content: "«\00a0";   /* espace insécable : le guillemet ne se retrouve jamais seul sur une ligne */
   color: var(--color-button);
   font-size: 1.4rem;
 }
 
 .avis-item p::after {
-  content: " »";
+  content: "\00a0»";
   color: var(--color-button);
   font-size: 1.4rem;
 }
