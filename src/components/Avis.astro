@@ -1,8 +1,15 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
 interface Avis {
   texte: string;
   auteur: string;
-  etoiles?: number;
+  etoiles?: number;        // 0 : pas d'étoiles (témoignage recueilli directement)
+  fonction?: string;       // « Céramiste, Pays de Retz »
+  image?: ImageMetadata;   // logo ou capture du site, affiché en haut de la carte
+  imageAlt?: string;
+  lien?: string;           // site de la personne
 }
 
 interface Props {
@@ -18,17 +25,34 @@ const {
   source = "Google",
   avis = []
 } = Astro.props;
+
+const externe = (href?: string) => !!href && /^https?:\/\//.test(href);
 ---
 
 <section class="avis">
   <h2 data-apparition>{titre}</h2>
   <div class="avis-list">
     {avis.map((a, index) => (
-      <div class="avis-item" data-apparition>
-        <div class="stars">{"★".repeat(a.etoiles ?? 5)}</div>
-        <p>{a.texte}</p>
-        <span>— {a.auteur}</span>
-      </div>
+      <figure class="avis-item" data-apparition>
+        {a.image && (
+          a.lien ? (
+            <a href={a.lien} class="avis-logo" {...(externe(a.lien) && { target: '_blank', rel: 'noopener noreferrer' })}>
+              <Image src={a.image} alt={a.imageAlt || `Site de ${a.auteur}`} widths={[112, 224]} sizes="112px" />
+              {externe(a.lien) && <span class="sr-only">(nouvel onglet)</span>}
+            </a>
+          ) : (
+            <Image src={a.image} alt={a.imageAlt ?? ''} widths={[112, 224]} sizes="112px" class="avis-logo" />
+          )
+        )}
+        {(a.etoiles ?? 5) > 0 && (
+          <div class="stars" role="img" aria-label={`${a.etoiles ?? 5} étoiles sur 5`}>{"★".repeat(a.etoiles ?? 5)}</div>
+        )}
+        <blockquote><p>{a.texte}</p></blockquote>
+        <figcaption>
+          <strong>{a.auteur}</strong>
+          {a.fonction && <span class="avis-fonction">{a.fonction}</span>}
+        </figcaption>
+      </figure>
     ))}
   </div>
   {lienTous && (
@@ -91,12 +115,40 @@ const {
   text-align: left;
 }
 
-.avis-item span {
-   display: block;
-  margin-top: 0.75rem;
-  font-weight: 600;
-  font-style: normal;
-  color: var(--color-text);
+.avis-item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.avis-item blockquote {
+  margin: 0;
+  flex-grow: 1;
+}
+
+.avis-item figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.avis-fonction {
+  font-size: var(--text-sm);
+  opacity: 0.85;
+}
+
+.avis-logo {
+  display: block;
+  margin: 0 0 1rem;
+}
+
+.avis-logo,
+.avis-logo :global(img) {
+  width: 7rem;
+  height: auto;
+  border-radius: var(--radius-md);
 }
 
 .avis-source {
@@ -113,8 +165,7 @@ const {
   text-decoration: none;
 }
 
-.stars,
-.avis-item span {
+.stars {
   text-align: center;
 }
 
@@ -136,11 +187,11 @@ const {
 
 
 
+  /* Mobile (ces règles étaient hors du @media et mettaient les avis sur une seule colonne partout) */
   @media (max-width: 700px) {
   .avis {
     padding: 2.5rem 5%;
   }
-}
   .avis-list {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -161,5 +212,5 @@ const {
     display: inline-block;
     word-break: keep-all;
   }
-
+}
 </style>

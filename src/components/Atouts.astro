@@ -1,0 +1,125 @@
+---
+// Grille d'arguments : petite icône dans un rond, titre, phrase courte.
+// Les icônes sont des fichiers SVG en trait (lucide.dev, licence ISC) rangés dans src/icons,
+// importés en texte avec « ?raw » :
+//   import route from '../icons/route.svg?raw';
+//   <Atouts titre="…" atouts={[{ icone: route, titre: "…", texte: "…" }]} />
+// L'icône prend la couleur --color-marque (trait en currentColor).
+interface Atout {
+  icone?: string;   // contenu d'un fichier SVG (import … ?raw)
+  titre: string;
+  texte: string;    // HTML autorisé : <strong>, <a>…
+}
+
+interface Props {
+  titre?: string;
+  intro?: string;
+  atouts: Atout[];
+  colonnes?: 2 | 3 | 4;   // sur grand écran ; 1 colonne sur mobile
+  fond?: boolean;         // fond alterné (--color-bg2)
+}
+
+const { titre, intro, atouts, colonnes = 2, fond = false } = Astro.props;
+---
+
+<section class:list={['atouts', { fond }]} style={`--colonnes: ${colonnes}`}>
+  {titre && <h2 data-apparition>{titre}</h2>}
+  {intro && <p class="intro" set:html={intro} data-apparition />}
+  <ul>
+    {atouts.map((a) => (
+      <li data-apparition>
+        {a.icone && <span class="icone" aria-hidden="true" set:html={a.icone} />}
+        <h3>{a.titre}</h3>
+        <p set:html={a.texte} />
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+.atouts {
+  padding: var(--espace-section) var(--marge-page);
+  background: var(--color-bg1);
+  color: var(--color-text);
+}
+
+.atouts.fond {
+  background: var(--color-bg2);
+}
+
+h2 {
+  max-width: 28ch;
+  margin: 0 auto 1rem;
+  text-align: center;
+}
+
+.intro {
+  max-width: 60ch;
+  margin: 0 auto;
+  text-align: center;
+}
+
+ul {
+  display: grid;
+  grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Icône à gauche, titre et texte à droite */
+li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: 0.25rem 1.25rem;
+}
+
+.icone {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--color-bg2);
+  color: var(--color-marque);
+}
+
+.fond .icone {
+  background: var(--color-bg1);
+}
+
+.icone :global(svg) {
+  width: 1.75rem;
+  height: 1.75rem;
+  stroke-width: 1.6;
+}
+
+h3,
+li p {
+  margin: 0;
+}
+
+h3 {
+  font-size: var(--text-base);
+}
+
+li p {
+  font-size: var(--text-sm);
+  line-height: var(--line-body);
+}
+
+@media (max-width: 1000px) {
+  ul {
+    grid-template-columns: repeat(min(var(--colonnes), 2), minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>

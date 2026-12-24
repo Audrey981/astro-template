@@ -237,3 +237,21 @@ const cartes = [
 La grille fait 3 colonnes, puis 1 colonne sous 860 px. Avec 2 ou 4 cartes, adapter
 `grid-template-columns` dans `Servicescards.astro` (`repeat(2, …)` ou `repeat(4, …)`)
 pour éviter une carte seule sur sa ligne.
+
+---
+
+## Composants d'arguments et d'avis
+
+Exemples complets dans `src/pages/composants.astro`.
+
+- **Atouts** : grille d'arguments, petite icône dans un rond à gauche, titre et phrase à droite.
+  Les icônes sont des SVG en trait (lucide.dev, licence ISC) rangés dans `src/icons`, importés
+  en texte : `import route from '../icons/route.svg?raw';`. Le trait prend `--color-marque`.
+  Options : `colonnes` (2, 3 ou 4 sur grand écran), `fond`, `intro`.
+- **Etapes** : liste numérotée. Le texte d'une étape accepte du HTML (`<strong>`, liens).
+  `fond={false}` pour un fond clair.
+- **Avis** : plusieurs avis en cartes. Par avis, en option : `fonction`, `image` (logo ou
+  capture du site), `lien` (site de la personne, ouvert dans un nouvel onglet),
+  `etoiles: 0` pour un témoignage sans étoiles.
+- **AvisUnique** : un seul avis mis en avant, grande citation centrée, nom et fonction,
+  logo facultatif avec lien.

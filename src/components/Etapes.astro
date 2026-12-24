@@ -10,6 +10,7 @@ interface Props {
   etapes?: Etape[];
   lienHref?: string;
   lienTexte?: string;
+  fond?: boolean;   // fond alterné (--color-bg2) ; sinon fond clair
 }
 
 const {
@@ -18,10 +19,11 @@ const {
   etapes = [],
   lienHref,
   lienTexte,
+  fond = true,
 } = Astro.props;
 ---
 
-<section class="etapes">
+<section class:list={['etapes', { clair: !fond }]}>
   <div class="container">
     <h2 data-apparition>{titre}</h2>
       {intro && <p class="etapes-intro" set:html={intro} data-apparition />}
@@ -31,7 +33,7 @@ const {
           <h3>{etape.titre}</h3>
         </div>
         <div class="etape-texte">
-          <p>{etape.texte}</p>
+          <p set:html={etape.texte} />
         </div>
       </div>
     ))}
@@ -59,6 +61,14 @@ const {
   counter-reset: etape-compteur;
 }
 
+.etapes.clair {
+  background: var(--color-bg1);
+}
+
+.etape-texte p {
+  margin: 0;
+}
+
 .etape {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -68,7 +78,7 @@ const {
     counter-increment: etape-compteur;
 }
 .etape + .etape {
-  border-top: 1px solid oklch(1 0 0 / 0.30);
+  border-top: 1px solid color-mix(in oklch, currentColor 20%, transparent);
 }
 
 
@@ -97,4 +107,9 @@ const {
 }
 
 
+@media (max-width: 700px) {
+  .etape {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 </style>

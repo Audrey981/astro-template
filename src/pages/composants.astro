@@ -14,6 +14,13 @@ import Slider from '../components/Slider.astro';
 import Nav from '../components/Nav.astro';
 import Logo from '../components/Logo.astro';
 import Actualites from '../components/Actualites.astro';
+import Atouts from '../components/Atouts.astro';
+import Avis from '../components/Avis.astro';
+import AvisUnique from '../components/AvisUnique.astro';
+import route from '../icons/route.svg?raw';
+import balance from '../icons/scale.svg?raw';
+import pousse from '../icons/sprout.svg?raw';
+import local from '../icons/map-pin-house.svg?raw';
 import { withBase } from '../utils/url.ts';
 import { getActualites } from '../data/actualites.ts';
 
@@ -82,6 +89,49 @@ const actualites = await getActualites(3);
       { titre: "Devis", texte: "Description de l'étape." },
       { titre: "Réalisation", texte: "Description de l'étape." }
     ]}
+  />
+
+  <p class="nom">Atouts (icônes : src/icons, importées avec ?raw)</p>
+  <Atouts
+    titre="Pourquoi travailler ensemble"
+    atouts={[
+      { icone: local, titre: "Une interlocutrice locale", texte: "Basée près de Redon, je me déplace pour <strong>un premier échange</strong>." },
+      { icone: route, titre: "Pas à pas", texte: "Chaque étape est expliquée, vous savez toujours où on en est." },
+      { icone: balance, titre: "Un prix clair", texte: "Un devis détaillé, sans abonnement caché." },
+      { icone: pousse, titre: "Un site qui grandit", texte: "Votre site évolue avec votre activité." }
+    ]}
+    fond
+  />
+
+  <p class="nom">Etapes (option fond={'{false}'} : fond clair ; texte HTML autorisé)</p>
+  <Etapes
+    titre="Comment ça se passe ?"
+    fond={false}
+    etapes={[
+      { titre: "Premier échange", texte: "On parle de votre activité et de vos clients, <strong>sans engagement</strong>." },
+      { titre: "Devis", texte: "Un devis détaillé sous une semaine." },
+      { titre: "Réalisation", texte: "Je construis le site et vous le montre à chaque étape." }
+    ]}
+  />
+
+  <p class="nom">Avis (témoignages : logo, lien, fonction ; etoiles: 0 pour ne pas en afficher)</p>
+  <Avis
+    titre="Ils m'ont fait confiance"
+    avis={[
+      { texte: "Un site clair, à mon image, et des clients qui me trouvent enfin.", auteur: "Prénom Nom", fonction: "Métier, ville", image: g2, lien: "https://example.com", etoiles: 0 },
+      { texte: "Audrey a pris le temps de comprendre mon activité.", auteur: "Prénom Nom", fonction: "Métier, ville", image: g3, etoiles: 0 },
+      { texte: "Toujours disponible, et des explications simples.", auteur: "Prénom Nom", fonction: "Métier, ville", etoiles: 0 }
+    ]}
+  />
+
+  <p class="nom">AvisUnique</p>
+  <AvisUnique
+    texte="<p>Grâce à mon nouveau site, je reçois des demandes de clients que je n'aurais jamais touchés autrement.</p>"
+    nom="Prénom Nom"
+    fonction="Métier, ville"
+    image={g4}
+    lien="https://example.com"
+    fond
   />
 
   <p class="nom">Servicescards</p>
