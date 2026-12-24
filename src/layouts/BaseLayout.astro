@@ -107,7 +107,8 @@ const {
 <style>
 .skip-link {
   position: absolute;
-  top: -40px;
+  top: 1rem;
+  transform: translateY(-200%);   /* caché au-dessus de l'écran, quelle que soit sa hauteur */
   left: 1rem;
   background: var(--color-bg1);
   color: var(--color-text);
@@ -116,7 +117,7 @@ const {
 }
 
 .skip-link:focus {
-  top: 1rem;
+  transform: none;
 }
 
 </style>
