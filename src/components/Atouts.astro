@@ -8,7 +8,7 @@
 interface Atout {
   icone?: string;   // contenu d'un fichier SVG (import … ?raw)
   titre: string;
-  texte: string;    // HTML autorisé : <strong>, <a>…
+  texte?: string;   // HTML autorisé : <strong>, <a>… (facultatif : titre seul)
 }
 
 interface Props {
@@ -30,7 +30,7 @@ const { titre, intro, atouts, colonnes = 2, fond = false } = Astro.props;
       <li data-apparition>
         {a.icone && <span class="icone" aria-hidden="true" set:html={a.icone} />}
         <h3>{a.titre}</h3>
-        <p set:html={a.texte} />
+        {a.texte && <p set:html={a.texte} />}
       </li>
     ))}
   </ul>
@@ -73,6 +73,7 @@ li {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-content: start;
+  align-items: center;
   gap: 0.25rem 1.25rem;
 }
 

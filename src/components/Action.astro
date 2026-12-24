@@ -5,17 +5,20 @@ interface Props {
   texte?: string;
   lienLabel?: string;
   lienHref?: string;
+  /** Motif de la charte en fond (classe .motif de global.css) */
+  motif?: boolean;
 }
 
 const {
   titre = "Vous avez des questions ou l'envie d'en savoir davantage ?",
   texte = "",
   lienLabel = "Je prends contact",
-  lienHref = withBase('contact')
+  lienHref = withBase('contact'),
+  motif = false
 } = Astro.props;
 ---
 
-<div class="action" data-apparition>
+<div class:list={["action", { motif }]} data-apparition>
   <div class="action-sub">
     <h2 class="action-title">{titre}</h2>
     {texte && <p class="action-text">{texte}</p>}

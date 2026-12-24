@@ -399,3 +399,23 @@ select:focus-visible {
     }
   }
 }
+
+/* Motif de la charte en fond de rubrique (ex. <Action motif />). Pour l'activer, remplacer cette règle
+   par l'image du client : background-image: url('../images/motif.svg'); (fichier SVG très léger,
+   répétable, opacité 5 à 8 %). Sans image, la classe n'a aucun effet. */
+.motif {
+  background-size: 360px 360px;
+}
+
+/* Liens dans le texte courant : soulignés, pour qu'on les repère sans compter sur la couleur
+   (accessibilité). Les boutons et les liens de menu ont une classe et ne sont pas concernés. */
+:where(main) :where(p, li, dd, blockquote) a:not([class]) {
+  text-decoration: underline;
+  text-decoration-color: var(--color-marque);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+:where(main) :where(p, li, dd, blockquote) a:not([class]):hover {
+  text-decoration-thickness: 2px;
+}
