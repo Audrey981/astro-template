@@ -21,7 +21,11 @@ if (!existsSync(dist)) {
 if (!urlSite || /exemple\.fr/.test(urlSite)) avert('site.ts', `adresse du site encore générique (${urlSite}) : la renseigner avant la mise en ligne`);
 
 const attr = (balise, nom) => (balise.match(new RegExp(`\\s${nom}="([^"]*)"`, 'i')) || [])[1];
-const pages = readdirSync(dist).filter((f) => f.endsWith('.html'));
+// Toutes les pages, y compris celles rangées en dossiers (format « dossier/index.html »).
+const pages = readdirSync(dist, { recursive: true })
+  .filter((f) => f.endsWith('.html'))
+  .map((f) => f.replace(/\\/g, '/'));
+const nomCourt = (f) => f === 'index.html' ? f : f.replace(/\/index\.html$/, '.html');
 const titres = new Map();
 const descriptions = new Map();
 
@@ -33,7 +37,7 @@ for (const page of pages) {
   if (/localhost|127\.0\.0\.1/.test(html)) err(page, 'adresse « localhost » trouvée');
 
   // Indexation
-  if (noindex && !preprod && !['404.html', 'composants.html'].includes(page)) err(page, 'noindex sur une page qui devrait être indexée');
+  if (noindex && !preprod && !['404.html', 'composants.html'].includes(nomCourt(page))) err(page, 'noindex sur une page qui devrait être indexée');
   const canon = (html.match(/<link rel="canonical" href="([^"]*)"/) || [])[1];
   if (!noindex) {
     if (!canon) err(page, 'balise canonique absente');
