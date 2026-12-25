@@ -17,6 +17,8 @@ import Actualites from '../components/Actualites.astro';
 import Atouts from '../components/Atouts.astro';
 import Avis from '../components/Avis.astro';
 import AvisUnique from '../components/AvisUnique.astro';
+import HeroPhoto from '../components/HeroPhoto.astro';
+import Realisation from '../components/Realisation.astro';
 import route from '../icons/route.svg?raw';
 import balance from '../icons/scale.svg?raw';
 import pousse from '../icons/sprout.svg?raw';
@@ -123,6 +125,32 @@ const actualites = await getActualites(3);
       { texte: "Toujours disponible, et des explications simples.", auteur: "Prénom Nom", fonction: "Métier, ville", etoiles: 0 }
     ]}
   />
+
+  <p class="nom">HeroPhoto (premier écran en photo, l'en-tête passe dessus ; sans image : fond crème et motif)</p>
+  <HeroPhoto
+    titre="Titre principal de la page"
+    image={fond}
+    lienLabel="Demander un devis"
+    lienHref="#"
+    lien2Label="Voir les offres"
+    lien2Href="#"
+  >
+    <p>Une ou deux phrases d'accroche, courtes.</p>
+  </HeroPhoto>
+
+  <p class="nom">Realisation (capture d'un site, texte, citation du client et liens ; fond : fond foncé)</p>
+  <Realisation
+    type="Site vitrine"
+    titre="Nom du client, métier à Ville"
+    image={g1}
+    imageAlt="Page d'accueil du site du client"
+    citation="Une phrase du client, sans la réécrire."
+    auteur="Prénom"
+    liens={[{ label: "Voir le site", href: "https://example.com" }]}
+    fond
+  >
+    <p>Ce que fait le client, et ce qui a été réalisé pour lui.</p>
+  </Realisation>
 
   <p class="nom">AvisUnique</p>
   <AvisUnique
