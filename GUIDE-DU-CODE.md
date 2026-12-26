@@ -104,8 +104,8 @@ Utilisé dans : Servicescards, BlocTexteImage, Actualites, Footer. Galerie et Et
 
 ## 4. L'apparition au défilement : `data-apparition` au lieu d'AOS
 
-AOS (bibliothèque JavaScript) a été retiré. À la place, un fondu en CSS pur, à la fin de
-`global.css`. Pour faire apparaître un élément en fondu, il suffit d'ajouter l'attribut :
+AOS (bibliothèque JavaScript) a été retiré. À la place, un léger glissement vers le haut en CSS pur,
+à la fin de `global.css`. Pour faire apparaître un élément au défilement, il suffit d'ajouter l'attribut :
 
 ```astro
 <div data-apparition>…</div>
@@ -114,7 +114,9 @@ AOS (bibliothèque JavaScript) a été retiré. À la place, un fondu en CSS pur
 - Aucun JavaScript, rien à installer.
 - Les navigateurs qui ne savent pas faire (anciens Safari, Firefox pour l'instant) affichent
   simplement le contenu, sans animation. Rien ne reste caché.
-- Si le visiteur a demandé « réduire les animations » dans son système, pas de fondu non plus.
+- Si le visiteur a demandé « réduire les animations » dans son système, pas d'animation non plus.
+- Pas de fondu (opacité) : un texte à moitié transparent fait échouer les tests de contraste
+  (Lighthouse, PageSpeed), qui analysent la page sans la faire défiler. Le texte reste donc opaque.
 
 Attention : `html` et `body` sont en `overflow-x: clip` (et pas `hidden`). Avec `hidden`,
 l'animation ne se déclenche plus. Un commentaire le rappelle dans `global.css`.

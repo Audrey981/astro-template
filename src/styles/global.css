@@ -381,9 +381,11 @@ select:focus-visible {
 }
 /* Apparition discrète au défilement, sans JavaScript (animation liée au défilement).
    Navigateurs qui ne la gèrent pas, ou mouvement réduit demandé : contenu affiché tel quel. */
+/* Glissement léger vers le haut, sans fondu : le texte reste toujours opaque
+   (un fondu fait échouer les tests de contraste, qui voient des textes à moitié transparents). */
 @keyframes apparition {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from { translate: 0 2rem; }
+  to { translate: 0 0; }
 }
 
 @supports (animation-timeline: view()) {
